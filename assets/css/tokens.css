@@ -1,0 +1,122 @@
+/* ========== Глобальные токены Ортогранд ========== */
+
+:root {
+  color-scheme: light;
+  accent-color: var(--color-accent);
+
+  /* ----- Цвет ----- */
+
+  /* База (4 цвета макета) */
+  --color-bg: #fffbfc;
+  --color-text: #271318;
+  --color-accent: #6b0f1a;
+  --color-secondary: #97636d;
+  --color-secondary-overlay-start: #97636d66; /* 40%, затемнение фото */
+  --color-secondary-overlay-end: #97636df0; /* 94%, затемнение фото */
+
+  /* Состояния */
+  --color-accent-hover: #81121f;
+  --color-accent-active: #550c15;
+  --color-secondary-hover: #855760;
+  --color-secondary-soft: #f2e9ea;
+
+  /* Служебные */
+  --color-text-muted: #6f5a60;
+  --color-text-muted-inverse: #fffbfcf5; /* --color-bg с непрозрачностью 96% */
+  --color-link-visited: #67324d;
+  --color-border: #e5d5d8;
+  --color-disabled-bg: #dac6ca;
+  --color-disabled-text: #8f7a80;
+  --color-error: #b3261e;
+  --color-success: #2e6b3f;
+  --color-overlay: rgb(39 19 24 / 0.6);
+
+  /* ----- Типографика ----- */
+
+  --font-heading: "Manrope", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  --line-height-heading: 1.1;
+  --line-height-body: 1.55;
+
+  /* Верхняя граница — для макета шириной 1920 пикселей. */
+  --font-size-h1: clamp(2.5rem, 0.3rem + 4.8vw, 5.625rem); /* 40–90px */
+  --font-size-h2: clamp(1.75rem, 1.125rem + 2.7vw, 4.375rem); /* 28–70 */
+  --font-size-h3: clamp(1.125rem, 0.9rem + 0.5vw, 1.5rem); /* 18–24 */
+
+  --font-size-lead: clamp(1rem, 0.85rem + 0.45vw, 1.375rem); /* 16–22 */
+  --font-size-body: clamp(0.9375rem, 0.85rem + 0.3vw, 1rem); /* 15–16 */
+  --font-size-small: clamp(
+    0.8125rem,
+    0.75rem + 0.25vw,
+    1rem
+  ); /* 13–16, кнопки и меню */
+  --font-size-caption: clamp(0.75rem, 0.5875rem + 0.33vw, 0.875rem); /* 12–14 */
+
+  /* ----- Радиусы ----- */
+
+  --radius-xs-sharp: 0.5rem;
+  --radius-xs-blunt: 1.25rem;
+  --radius-sm-sharp: 0.75rem;
+  --radius-sm-blunt: 2rem;
+  --radius-md-sharp: 1rem;
+  --radius-md-blunt: 4rem;
+  --radius-lg-sharp: 1.5rem;
+  --radius-lg-blunt: 8rem;
+  --radius-full: 9999px;
+
+  /* ----- Отступы ----- */
+
+  --u: 0.25rem;
+  --section-space: clamp(4rem, 10vw, 8rem); /* 64–128, между секциями */
+
+  /* ----- Сетка и каркас ----- */
+
+  --container-max: 107.5rem;
+  --container-padding: clamp(1rem, 5.2vw, 6.25rem); /* 16–100 */
+  --grid-gap: clamp(2rem, 2.1vw, 2.5rem); /* 32–40 */
+  --header-height: clamp(4.5rem, 2.9rem + 3.3vw, 6.875rem); /* 72–110 */
+
+  /* ----- Анимации ----- */
+
+  --duration-fast: 200ms;
+  --duration-base: 300ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --stagger-step: 80ms;
+  --reveal-distance: 1.5rem;
+  --hover-zoom: 1.04;
+
+  /* ----- Слои ----- */
+
+  --z-header: 100;
+  --z-dropdown: 200;
+  --z-mobile-menu: 900;
+  --z-overlay: 950;
+  --z-modal: 1000;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --radius-md-sharp: 0.75rem;
+    --radius-md-blunt: 2.5rem;
+    --radius-lg-sharp: 1rem;
+    --radius-lg-blunt: 4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-base: 0.01ms;
+    --duration-slow: 0.01ms;
+    --stagger-step: 0ms;
+    --reveal-distance: 0rem;
+  }
+}
