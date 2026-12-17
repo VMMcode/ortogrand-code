@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link
+      rel="shortcut icon"
+      href="assets/icons/ortogrand-logo-icon.svg"
+      type="image/x-icon"
+    />
+    <meta charset="utf-8" />
+    <script>if ('IntersectionObserver' in window) document.documentElement.setAttribute('data-reveal-enabled', '');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Услуги стоматологии в Санкт-Петербурге — Ортогранд</title>
+    <meta
+      name="description"
+      content="Направления стоматологии Ортогранд: лечение и восстановление зубов, исправление прикуса, диагностика и профилактика. Врачи, стоимость и запись на консультацию."
+    />
+    <link rel="canonical" href="https://ortogrand.ru/uslugi" />
+    <meta name="theme-color" content="#6b0f1a" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Ортогранд" />
+    <meta
+      property="og:title"
+      content="Услуги стоматологии в Санкт-Петербурге — Ортогранд"
+    />
+    <meta
+      property="og:description"
+      content="Направления стоматологии Ортогранд: лечение и восстановление зубов, исправление прикуса, диагностика и профилактика. Врачи, стоимость и запись на консультацию."
+    />
+    <meta property="og:url" content="https://ortogrand.ru/uslugi" />
+    <meta
+      property="og:image"
+      content="https://ortogrand.ru/assets/img/og-cover.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Стоматологическая клиника Ортогранд"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="stylesheet" href="assets/css/fonts.css" />
+    <link rel="stylesheet" href="assets/css/tokens.css" />
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/services.css" />
+    <script src="script.js" defer></script>
+    <script src="assets/js/booking.mjs" type="module"></script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dentist",
+        "name": "Ортогранд",
+        "url": "https://ortogrand.ru/",
+        "logo": "https://ortogrand.ru/assets/img/ortogrand-header-logo.png",
+        "image": "https://ortogrand.ru/assets/img/og-cover.jpg",
+        "telephone": "+79312452155",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "ул. Савушкина, 104 к.1",
+          "addressLocality": "Санкт-Петербург",
+          "addressCountry": "RU"
+        },
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      }
+    </script>
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+    <!-- Топбар: начало -->
+    <div class="topbar">
+      <div class="container topbar__inner">
+        <address class="topbar__item topbar__item--address">
+          <span class="visually-hidden">Адрес: </span>Санкт-Петербург ·
+          ул. Савушкина, 104 к.1 · 5 минут от м. Старая Деревня
+        </address>
+        <p class="topbar__item topbar__item--hours">
+          <span class="visually-hidden">Режим работы: </span>Ежедневно с 09:00
+          до 21:00
+        </p>
+      </div>
+    </div>
+    <!-- Топбар: конец -->
+
+    <!-- Шапка: начало -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="./index.html">
+          <img
+            src="assets/icons/ortogrand-logo.svg"
+            width="524"
+            height="120"
+            alt="Ортогранд — на главную"
+          />
+        </a>
+
+        <nav
+          class="header__nav"
+          id="header-menu"
+          aria-label="Основное меню"
+          data-nav
+        >
+          <ul class="header__menu" role="list">
+            <li>
+              <a class="header__link" href="./index.html"
+                >Главная</a
+              >
+            </li>
+            <li><a class="header__link" href="./services.html" aria-current="page">Услуги</a>
+</li>
+            <li>
+              <a class="header__link" href="https://ortogrand.ru/pravovaya-informatsiya">Пациентам</a>
+            </li>
+            <li><a class="header__link" href="https://ortogrand.ru/about">О клинике</a>
+</li>
+            <li><a class="header__link" href="https://ortogrand.ru/kontakty">Контакты</a>
+</li>
+          </ul>
+
+          <div class="header__mobile-extra">
+            <address class="header__address">
+              <span class="visually-hidden">Адрес: </span>Санкт-Петербург ·
+              ул. Савушкина, 104 к.1 · 5 минут от м. Старая Деревня
+            </address>
+            <p class="header__hours">
+              <span class="visually-hidden">Режим работы: </span>Ежедневно
+              с 09:00 до 21:00
+            </p>
+            <a
+              class="header__phone header__phone--mobile"
+              href="tel:+79312452155"
+              >+7 (931) 245-21-55</a
+            >
+            <button
+              class="button button--secondary header__cta header__cta--mobile"
+              type="button"
+              data-booking-open
+            >
+              Записаться на консультацию
+            </button>
+          </div>
+        </nav>
+
+        <div class="header__actions">
+          <a class="header__phone" href="tel:+79312452155"
+            >+7 (931) 245-21-55</a
+          >
+          <button
+            class="button button--primary header__cta"
+            type="button"
+            data-booking-open
+          >
+            Записаться на консультацию
+          </button>
+          <button
+            class="header__toggle"
+            type="button"
+            aria-label="Открыть меню"
+            aria-expanded="false"
+            aria-controls="header-menu"
+            data-burger
+          >
+            <span class="header__toggle-line" aria-hidden="true"></span>
+            <span class="header__toggle-line" aria-hidden="true"></span>
+            <span class="header__toggle-line" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Шапка: конец -->
+
+    <!-- Тело сайта: начало -->
+    <main id="main">
+<section class="hero section" aria-labelledby="services-title">
+<div class="container hero__inner">
+<nav aria-label="Хлебные крошки">
+<ol class="hero__breadcrumbs" role="list">
+<li><a class="hero__crumb" href="./index.html">Главная</a>
+</li>
+<li aria-current="page">Услуги</li>
+</ol>
+</nav>
+<div class="hero__layout">
+<div class="hero__copy">
+<h1 id="services-title">Услуги стоматологии <span class="accent">в Санкт-Петербурге</span>
+</h1>
+<p class="hero__lead">Лечение зубов и исправление прикуса у детей и взрослых. Помогаем разобраться в вариантах и составляем понятный план лечения со стоимостью.</p><button class="button button--primary" type="button" data-booking-open data-service="consultation">Записаться на консультацию</button>
+</div>
+<div class="hero__facts"><a class="hero__fact corners corners--sm" href="https://yandex.ru/maps/org/ortogrand/158152039296/reviews/"><span class="hero__value">5.0</span><span>Рейтинг на Яндекс Картах</span></a>
+<div class="hero__fact corners corners--sm corners--flip"><span class="hero__value">2 500+</span><span>Пациентов клиники</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="services-navigation section" aria-labelledby="tasks-title">
+<div class="container services-navigation__inner reveal">
+<h2 id="tasks-title">С чем вы <span class="accent">пришли?</span>
+</h2>
+<nav aria-label="Подбор направления по задаче">
+<ul class="services-navigation__list" role="list">
+<li><a class="services-navigation__chip corners corners--xs" href="#orthodontics">Выровнять зубы или прикус</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-therapy">Вылечить зуб</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#restoration">Восстановить утраченный зуб</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-periodontology">Здоровье дёсен</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-tmj">Щёлкает или болит челюсть</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-child-orthodontics">Для ребёнка</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-hygiene">Гигиена и отбеливание</a>
+</li>
+<li><a class="services-navigation__chip corners corners--xs" href="#service-consultation">Не знаю, с чего начать</a>
+</li>
+</ul>
+</nav>
+</div>
+</section>
+<div class="service-catalog section">
+<div class="container service-catalog__inner">
+<section class="service-catalog__group" id="diagnostics" aria-labelledby="diagnostics-title">
+<div class="service-catalog__head reveal">
+<h2 id="diagnostics-title">Консультация и <span class="accent">диагностика</span>
+</h2>
+<p class="service-catalog__lead">Первый шаг к понятному плану лечения. Разбираемся в вашей ситуации и определяем дальнейшие действия.</p><span class="service-catalog__count">2 услуги</span>
+</div>
+<ul class="service-catalog__grid" role="list">
+<li class="service-catalog__cell service-catalog__cell--8" id="service-consultation">
+      <a class="catalog-card catalog-card--featured corners reveal" href="https://ortogrand.ru/pervichnaya-konsultatsiya" aria-labelledby="title-consultation">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">01</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image catalog-card__image--aside" src="assets/img/service-consultation.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content catalog-card__content--aside">
+<h3 id="title-consultation">Первичная консультация</h3>
+<p class="catalog-card__description">Обсудим ваши вопросы, осмотрим зубы и дёсны. Определим, какая диагностика нужна, и объясним дальнейший план лечения.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Первый визит · План лечения</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/saunina.webp" alt="Саунина Анастасия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/kondrateva.webp" alt="Кондратьева Елена" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/lunyov.webp" alt="Лунёв Анатолий" width="900" height="1200" loading="lazy" decoding="async"><span class="catalog-card__more">+8</span>
+</div>
+</div>
+<p class="catalog-card__price">от 2&nbsp;500&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--4" id="service-tmj">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/diagnostika-vnchs" aria-labelledby="title-tmj">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">02</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-diagnost.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-tmj">Диагностика ВНЧС</h3>
+<p class="catalog-card__description">Изучаем работу челюстного сустава и прикус, чтобы разобраться в причинах щелчков и дискомфорта.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Щелчки · Дискомфорт в челюсти</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/saunina.webp" alt="Саунина Анастасия" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 6&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+</ul>
+</section>
+<section class="service-catalog__group" id="care" aria-labelledby="care-title">
+<div class="service-catalog__head reveal">
+<h2 id="care-title">Лечение и <span class="accent">профилактика</span>
+</h2>
+<p class="service-catalog__lead">Сохраняем здоровье зубов и дёсен: от профилактического ухода до лечения и хирургической помощи.</p><span class="service-catalog__count">4 услуги</span>
+</div>
+<ul class="service-catalog__grid" role="list">
+<li class="service-catalog__cell service-catalog__cell--7" id="service-therapy">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/lechenie" aria-labelledby="title-therapy">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">03</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-therapy.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-therapy">Лечение зубов</h3>
+<p class="catalog-card__description">Лечим кариес и корневые каналы, восстанавливаем повреждённые участки зуба. Планируем лечение с сохранением собственных тканей.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Кариес · Лечение каналов</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/kondrateva.webp" alt="Кондратьева Елена" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/sokolovich.webp" alt="Соколович Наталия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/ayzikova.webp" alt="Айзикова Екатерина" width="900" height="1200" loading="lazy" decoding="async"><span class="catalog-card__more">+2</span>
+</div>
+</div>
+<p class="catalog-card__price">от 6&nbsp;500&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--5" id="service-extraction">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/udalenie-zubov" aria-labelledby="title-extraction">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">04</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-delete.webp" alt="" width="4096" height="4096" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-extraction">Удаление зубов</h3>
+<p class="catalog-card__description">Удаляем зубы по показаниям, включая зубы мудрости. Обсуждаем подготовку, обезболивание и уход после вмешательства.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Зубы мудрости · По показаниям</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/lunyov.webp" alt="Лунёв Анатолий" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/shalak.webp" alt="Шалак Оксана" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 4&nbsp;200&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--4" id="service-periodontology">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/parodontologiya-i-desnevaya-plastika" aria-labelledby="title-periodontology">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">05</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-parodont.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-periodontology">Пародонтология</h3>
+<p class="catalog-card__description">Помогаем при воспалении и кровоточивости дёсен. Подбираем лечение и поддерживающий уход.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Здоровье дёсен</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/shalak.webp" alt="Шалак Оксана" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 3&nbsp;800&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--4" id="service-hygiene">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/gigiena-otbelivanie" aria-labelledby="title-hygiene">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">06</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-whitening.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-hygiene">Гигиена и отбеливание</h3>
+<p class="catalog-card__description">Профессиональная гигиена для удаления налёта и зубного камня. Отбеливание — отдельная процедура после оценки состояния зубов.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Профилактика · Цвет улыбки</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/eskov.webp" alt="Еськов Максим" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 6&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__interlude service-catalog__cell--4 corners reveal"><img class="service-catalog__photo" src="assets/img/doctor-about.webp" alt="Врач клиники Ортогранд за работой" width="1254" height="1254" loading="lazy" decoding="async">
+</li>
+</ul>
+</section>
+<section class="service-catalog__group" id="restoration" aria-labelledby="restoration-title">
+<div class="service-catalog__head reveal">
+<h2 id="restoration-title">Восстановление <span class="accent">зубов</span>
+</h2>
+<p class="service-catalog__lead">Подбираем решение для повреждённых и утраченных зубов с учётом функции, эстетики и прикуса.</p><span class="service-catalog__count">2 услуги</span>
+</div>
+<ul class="service-catalog__grid" role="list">
+<li class="service-catalog__cell service-catalog__cell--6 service-catalog__cell--tall" id="service-implantation">
+      <a class="catalog-card catalog-card--tall corners reveal" href="https://ortogrand.ru/implantation-prosthetics" aria-labelledby="title-implantation">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">07</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/service-implant.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-implantation">Имплантация</h3>
+<p class="catalog-card__description">Восстанавливаем утраченные зубы на имплантах. По результатам диагностики обсуждаем этапы лечения и необходимость костной пластики.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Один или несколько отсутствующих зубов</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/lunyov.webp" alt="Лунёв Анатолий" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 45&nbsp;600&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--6" id="service-prosthetics">
+      <a class="catalog-card corners reveal" href="./index.html#prices" aria-labelledby="title-prosthetics">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">08</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-prosthetics.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-prosthetics">Ортопедическая стоматология</h3>
+<p class="catalog-card__description">Восстанавливаем форму и функцию зубов коронками и протезами. Подбираем конструкцию с учётом прикуса и общего плана лечения.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Восстановление зубов</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/sokolovich.webp" alt="Соколович Наталия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/gaganidze.webp" alt="Гаганидзе Лаша" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 30&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__principle service-catalog__cell--6 corners reveal">
+<p class="service-catalog__statement">Решения принимаем <span class="accent">вместе с вами</span>
+</p><span>Обсуждаем варианты и составляем согласованный план лечения.</span>
+</li>
+</ul>
+</section>
+<section class="service-catalog__group" id="orthodontics" aria-labelledby="orthodontics-title">
+<div class="service-catalog__head reveal">
+<h2 id="orthodontics-title">Исправление <span class="accent">прикуса</span>
+</h2>
+<p class="service-catalog__lead">Ортодонтическое лечение детей и взрослых. Выбор метода начинается с осмотра и диагностики.</p><span class="service-catalog__count">3 услуги</span>
+</div>
+<ul class="service-catalog__grid" role="list">
+<li class="service-catalog__cell service-catalog__cell--7" id="service-aligners">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/elaynery" aria-labelledby="title-aligners">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">09</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-aligners.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-aligners">Элайнеры</h3>
+<p class="catalog-card__description">Исправляем положение зубов прозрачными съёмными каппами. Обсуждаем возможности метода и режим ношения на консультации ортодонта.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Прозрачные каппы</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/saunina.webp" alt="Саунина Анастасия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/didigova.webp" alt="Дидигова Валерия" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 289&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--5" id="service-braces">
+      <a class="catalog-card corners reveal" href="https://ortogrand.ru/brekety" aria-labelledby="title-braces">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">10</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-breketi.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-braces">Брекеты</h3>
+<p class="catalog-card__description">Планируем исправление прикуса брекет-системой. Врач объяснит различия конструкций, этапы лечения и последующее закрепление результата.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Исправление прикуса</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/saunina.webp" alt="Саунина Анастасия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/didigova.webp" alt="Дидигова Валерия" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 45&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__cell service-catalog__cell--8" id="service-child-orthodontics">
+      <a class="catalog-card corners reveal" href="./index.html#service-children" aria-labelledby="title-child-orthodontics">
+        <div class="catalog-card__top"><span class="catalog-card__number" aria-hidden="true">11</span><span class="catalog-card__arrow" aria-hidden="true"></span>
+</div>
+        <img class="catalog-card__image" src="assets/img/services-child-orthodontics.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+        <div class="catalog-card__content">
+<h3 id="title-child-orthodontics">Детская ортодонтия</h3>
+<p class="catalog-card__description">Наблюдаем за развитием прикуса у ребёнка. Ортодонт определит, требуется ли лечение сейчас или достаточно регулярного контроля.</p>
+<p class="catalog-card__tags"><span class="visually-hidden">Кому подходит: </span>Детям · Наблюдение за прикусом</p>
+</div>
+        <div class="catalog-card__bottom">
+<div class="catalog-card__team"><span class="catalog-card__team-label">Врачи направления</span>
+<div class="catalog-card__avatars"><img class="catalog-card__avatar" src="assets/img/saunina.webp" alt="Саунина Анастасия" width="900" height="1200" loading="lazy" decoding="async"><img class="catalog-card__avatar" src="assets/img/didigova.webp" alt="Дидигова Валерия" width="900" height="1200" loading="lazy" decoding="async">
+</div>
+</div>
+<p class="catalog-card__price">от 18&nbsp;000&nbsp;₽</p><span class="catalog-card__details" aria-hidden="true">Подробнее</span>
+</div>
+      </a>
+</li>
+<li class="service-catalog__interlude service-catalog__cell--4 corners reveal"><img class="service-catalog__photo" src="assets/img/team-about.webp" alt="Команда клиники Ортогранд" width="1254" height="1254" loading="lazy" decoding="async">
+</li>
+</ul>
+</section>
+</div>
+</div>
+<section class="treatment-path section" aria-labelledby="path-title">
+<div class="container treatment-path__inner reveal">
+<h2 id="path-title">Как мы планируем и проводим <span class="accent">лечение</span>
+</h2>
+<p class="treatment-path__lead">Обсуждаем решения вместе с вами. При сложных задачах врачи разных направлений работают над общим планом.</p>
+<ol class="treatment-path__list" role="list">
+<li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">01</span>
+<h3>Консультация</h3>
+<p>Знакомимся, обсуждаем ваши вопросы и проводим осмотр.</p>
+</li>
+<li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">02</span>
+<h3>Диагностика</h3>
+<p>Определяем необходимые исследования с учётом вашей ситуации.</p>
+</li>
+<li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">03</span>
+<h3>План и стоимость</h3>
+<p>Обсуждаем варианты, последовательность, сроки и стоимость лечения.</p>
+</li>
+<li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">04</span>
+<h3>Лечение</h3>
+<p>Проводим согласованные этапы. При необходимости подключаем врачей других направлений.</p>
+</li>
+<li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">05</span>
+<h3>Контроль результата</h3>
+<p>Обсуждаем дальнейшее наблюдение и рекомендации по уходу.</p>
+</li>
+</ol>
+</div>
+</section>
+<section class="direction-doctors section" id="doctors" aria-labelledby="team-title">
+<div class="container direction-doctors__inner">
+<div class="direction-doctors__head reveal">
+<h2 id="team-title">Врачи по <span class="accent">направлениям</span>
+</h2><a class="button button--primary" href="https://ortogrand.ru/spetsialisty">Все врачи</a>
+</div>
+<div class="direction-doctors__grid reveal">
+<div class="direction-doctors__group">
+<h3>Ортодонтия</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/saunina-anastasiya-andreevna"><img class="direction-doctors__photo" src="assets/img/saunina.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Саунина Анастасия</span><span class="direction-doctors__role">Главный врач, стоматолог-ортодонт · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/didigova-valeriya-vladlenovna"><img class="direction-doctors__photo" src="assets/img/didigova.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Дидигова Валерия</span><span class="direction-doctors__role">Стоматолог-ортодонт · Стаж 7 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Терапия и эндодонтия</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/kondrateva-elena-aleksandrovna"><img class="direction-doctors__photo" src="assets/img/kondrateva.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Кондратьева Елена</span><span class="direction-doctors__role">Стоматолог-терапевт, эндодонтист · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/sokolovich-nataliya-aleksandrovna"><img class="direction-doctors__photo" src="assets/img/sokolovich.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Соколович Наталия</span><span class="direction-doctors__role">Стоматолог-ортопед, терапевт · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Хирургия и имплантация</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/lunyov-anatoliy-anatolevich"><img class="direction-doctors__photo" src="assets/img/lunyov.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Лунёв Анатолий</span><span class="direction-doctors__role">Стоматолог-хирург, имплантолог · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/shalak-oksana-vasilevna"><img class="direction-doctors__photo" src="assets/img/shalak.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Шалак Оксана</span><span class="direction-doctors__role">Стоматолог-пародонтолог, хирург · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Ортопедия</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/sokolovich-nataliya-aleksandrovna"><img class="direction-doctors__photo" src="assets/img/sokolovich.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Соколович Наталия</span><span class="direction-doctors__role">Стоматолог-ортопед, терапевт · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/gaganidze-lasha-guramievich"><img class="direction-doctors__photo" src="assets/img/gaganidze.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Гаганидзе Лаша</span><span class="direction-doctors__role">Стоматолог-ортопед · Стаж 13 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Пародонтология</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/shalak-oksana-vasilevna"><img class="direction-doctors__photo" src="assets/img/shalak.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Шалак Оксана</span><span class="direction-doctors__role">Стоматолог-пародонтолог, хирург · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Гигиена</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/eskov-maksim-sergeevich"><img class="direction-doctors__photo" src="assets/img/eskov.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Еськов Максим</span><span class="direction-doctors__role">Стоматолог-гигиенист · Стаж 3 года</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+<div class="direction-doctors__group">
+<h3>Общая практика</h3>
+<ul class="direction-doctors__list" role="list">
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/ayzikova-ekaterina-dmitrievna"><img class="direction-doctors__photo" src="assets/img/ayzikova.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Айзикова Екатерина</span><span class="direction-doctors__role">Стоматолог общей практики · Стаж 4 года</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/martynova-aleksandra-alekseevna"><img class="direction-doctors__photo" src="assets/img/martynova.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Мартынова Александра</span><span class="direction-doctors__role">Стоматолог общей практики · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+<li><a class="direction-doctors__link" href="https://ortogrand.ru/borisova-darya-sergeevna"><img class="direction-doctors__photo" src="assets/img/borisova.webp" alt="" width="900" height="1200" loading="lazy" decoding="async"><span class="direction-doctors__person"><span class="direction-doctors__name">Борисова Дарья</span><span class="direction-doctors__role">Стоматолог общей практики · Стаж 10 лет</span></span><span class="direction-doctors__arrow" aria-hidden="true"></span></a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="services-cost section" id="prices" aria-labelledby="cost-title">
+<div class="container services-cost__inner reveal">
+<div class="services-cost__copy">
+<h2 id="cost-title">Понятная <span class="accent">стоимость</span>
+</h2>
+<ul class="services-cost__list" role="list">
+<li>Стоимость зависит от объёма лечения и выбранного метода.</li>
+<li>Итоговую сумму врач объясняет после осмотра и необходимой диагностики.</li>
+<li>Вместе с планом обсуждаем стоимость этапов и возможные варианты.</li>
+</ul><a class="services-cost__link" href="./index.html#prices">Цены по направлениям →</a>
+</div>
+<div class="services-cost__installment corners">
+<h3>Лечение в рассрочку</h3>
+<p class="services-cost__large">12 месяцев</p>
+<p>Без переплаты</p>
+<dl class="services-cost__terms">
+<div>
+<dt class="services-cost__term">Первоначальный взнос</dt>
+<dd class="services-cost__amount">30%</dd>
+</div>
+<div>
+<dt class="services-cost__term">Стоимость лечения</dt>
+<dd class="services-cost__amount">до 500 000 ₽</dd>
+</div>
+</dl><a class="services-cost__terms-link" href="https://ortogrand.ru/rassrochka">Условия рассрочки</a>
+<p class="services-cost__note">Подробности оформления уточнит администратор.</p>
+</div>
+</div>
+</section>
+<section class="services-faq section" aria-labelledby="questions-title">
+<div class="container services-faq__inner reveal">
+<div class="services-faq__intro">
+<h2 id="questions-title">Помогаем <span class="accent">разобраться</span>
+</h2>
+<p>О выборе направления и подготовке к первому визиту.</p><a class="services-faq__phone" href="tel:+79312452155">+7 (931) 245-21-55</a>
+</div>
+<ul class="accordion" data-accordion data-accordion-collapsible role="list">
+<li class="accordion__item corners corners--sm">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-1" aria-controls="services-answer-1">Можно ли записаться, не выбирая конкретного врача?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-1" role="region" aria-labelledby="services-question-1">
+<div class="accordion__content">
+<p>Да. В форме можно оставить выбор специалиста администратору. При обратном звонке он поможет сориентироваться и согласовать запись.</p>
+</div>
+</div>
+</li>
+<li class="accordion__item corners corners--sm corners--flip">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-2" aria-controls="services-answer-2">Как выбрать направление, если вопросов несколько?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-2" role="region" aria-labelledby="services-question-2">
+<div class="accordion__content">
+<p>Расскажите об этом при записи на первичную консультацию. После осмотра врач объяснит, какие направления лечения стоит рассмотреть и нужна ли помощь других специалистов.</p>
+</div>
+</div>
+</li>
+<li class="accordion__item corners corners--sm">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-3" aria-controls="services-answer-3">Нужно ли заранее делать снимки?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-3" role="region" aria-labelledby="services-question-3">
+<div class="accordion__content">
+<p>Уточните подготовку при записи. Если у вас уже есть снимки и заключения, сообщите о них администратору. Необходимость новых исследований определяет врач.</p>
+</div>
+</div>
+</li>
+<li class="accordion__item corners corners--sm corners--flip">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-4" aria-controls="services-answer-4">Как записать ребёнка на консультацию ортодонта?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-4" role="region" aria-labelledby="services-question-4">
+<div class="accordion__content">
+<p>Выберите детскую ортодонтию в форме записи или сообщите администратору, что записываете ребёнка. Дальнейшие детали визита можно уточнить при обратном звонке.</p>
+</div>
+</div>
+</li>
+<li class="accordion__item corners corners--sm">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-5" aria-controls="services-answer-5">Можно ли обсудить последовательность лечения?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-5" role="region" aria-labelledby="services-question-5">
+<div class="accordion__content">
+<p>Да. На консультации можно обсудить приоритеты, варианты и последовательность этапов. План зависит от результатов осмотра и диагностики.</p>
+</div>
+</div>
+</li>
+<li class="accordion__item corners corners--sm corners--flip">
+<h3 class="accordion__heading"><button class="accordion__trigger" type="button" aria-expanded="true" id="services-question-6" aria-controls="services-answer-6">Чем заявка на сайте отличается от подтверждённой записи?<span class="accordion__icon" aria-hidden="true"></span></button>
+</h3>
+<div class="accordion__panel" id="services-answer-6" role="region" aria-labelledby="services-question-6">
+<div class="accordion__content">
+<p>В форме вы оставляете пожелания по приёму. Администратор связывается с вами и согласует специалиста, дату и время; выбранная дата сама по себе не бронирует приём.</p>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</section>
+<section class="booking section" id="booking" aria-labelledby="booking-title">
+        <div class="container booking__inner reveal">
+          <figure class="booking__figure">
+            <img class="booking__image corners corners--flip" src="assets/img/booking-illustration.webp" alt="Иллюстрация: руки в перчатках раскладывают стоматологические инструменты" width="1086" height="1448" loading="lazy" decoding="async" />
+          </figure>
+          <div class="booking__content">
+            <div class="booking__intro">
+<h2 class="booking__title" id="booking-title">Поможем выбрать <span class="accent">первый шаг</span>
+</h2>
+<p class="booking__text">Оставьте заявку — администратор свяжется с вами, поможет выбрать специалиста и согласует удобное время приёма.</p>
+</div>
+            <div data-booking-instance="inline">
+</div>
+            <noscript>
+<p>Для интерактивной формы нужен JavaScript. Записаться можно по телефону <a href="tel:+79312452155">+7 (931) 245-21-55</a>.</p></noscript>
+          </div>
+        </div>
+      </section>
+<section class="services-contacts section" id="contacts" aria-label="Контакты клиники">
+<div class="container services-contacts__inner reveal">
+<div>
+<p class="services-contacts__label">Адрес</p><address>Санкт-Петербург, ул. Савушкина, 104 к.1</address>
+<p>5 минут от м. Старая Деревня</p>
+</div>
+<div>
+<p class="services-contacts__label">Часы работы</p>
+<p>Ежедневно 09:00–21:00</p>
+</div>
+<div>
+<p class="services-contacts__label">Телефон</p><a class="services-contacts__phone" href="tel:+79312452155">+7 (931) 245-21-55</a>
+</div>
+</div>
+</section>
+</main>
+    <!-- Тело сайта: конец -->
+
+    <!-- Подвал: начало -->
+    <footer class="footer" aria-labelledby="footer-title">
+      <div class="container footer__inner reveal">
+        <div class="footer__brand">
+          <p class="footer__wordmark" aria-hidden="true">ОРТОГРАНД</p>
+        </div>
+        <div class="footer__grid">
+          <h2 class="footer__title" id="footer-title">Свяжитесь с нами <span class="accent">для консультации</span>
+</h2>
+          <div class="footer__menus">
+            <nav aria-label="Меню в подвале">
+              <ul class="footer__list" role="list">
+                <li><a class="footer__link" href="./index.html#about">О клинике</a>
+</li>
+                <li><a class="footer__link" href="./index.html#services">Услуги</a>
+</li>
+                <li><a class="footer__link" href="#doctors">Врачи</a>
+</li>
+                <li><a class="footer__link" href="#prices">Цены</a>
+</li>
+                <li><a class="footer__link" href="./index.html#reviews">Отзывы</a>
+</li>
+                <li><a class="footer__link" href="#contacts">Контакты</a>
+</li>
+              </ul>
+            </nav>
+            <nav class="footer__services" aria-label="Услуги в подвале">
+              <ul class="footer__list" role="list">
+                <li><a class="footer__link" href="https://ortogrand.ru/brekety">Брекеты</a>
+</li>
+                <li><a class="footer__link" href="https://ortogrand.ru/elaynery">Элайнеры</a>
+</li>
+                <li><a class="footer__link" href="https://ortogrand.ru/implantation-prosthetics">Имплантация</a>
+</li>
+                <li><a class="footer__link" href="https://ortogrand.ru/lechenie">Лечение зубов</a>
+</li>
+                <li><a class="footer__link" href="https://ortogrand.ru/gigiena-otbelivanie">Гигиена и отбеливание</a>
+</li>
+                <li><a class="footer__link" href="./index.html#service-children">Детская ортодонтия</a>
+</li>
+              </ul>
+            </nav>
+          </div>
+          <div class="footer__contact">
+            <a class="footer__contact-link" href="tel:+79312452155">+7 (931) 245-21-55</a>
+            <a class="footer__contact-link" href="mailto:clinic@ortogrand.ru">clinic@ortogrand.ru</a>
+          </div>
+          <div class="footer__legal">
+            <p class="footer__copyright">© 2026 ООО «ОРТОГРАНД»</p>
+            <a class="footer__legal-link" href="https://ortogrand.ru/wp-content/uploads/2026/07/litsenziya.pdf" target="_blank" rel="noopener">Лицензия №ЛО41-01148-78/00670230</a>
+            <a class="footer__legal-link" href="https://ortogrand.ru/pravovaya-informatsiya">Правовая информация</a>
+            <a class="footer__legal-link" href="https://ortogrand.ru/privacy">Политика конфиденциальности</a>
+          </div>
+          <div class="footer__notice">
+            <p>Данный сайт носит исключительно информационный характер и ни при каких условиях не является публичной офертой, определяемой положениями Статьи 437 (2) Гражданского кодекса Российской Федерации. Продолжая пользоваться сайтом, вы даете согласие на обработку персональных данных и согласны с <a class="footer__legal-link" href="https://ortogrand.ru/privacy">Политикой обработки персональных данных</a>.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <!-- Подвал: конец -->
+
+
+    <template id="booking-form-template">
+      <form class="booking-form" data-booking-demo novalidate>
+        <fieldset class="booking-form__fields" data-booking-fields>
+          <legend class="visually-hidden">Данные для записи</legend>
+          <div class="booking-form__field booking-form__field--half">
+            <span class="booking-form__control"><input class="booking-form__input" id="bf-name" name="your-name" type="text" autocomplete="name" placeholder=" " maxlength="100" required aria-describedby="bf-name-error" /><label class="booking-form__label" for="bf-name">Ваше имя</label></span>
+            <p class="booking-form__error" id="bf-name-error" data-error="name" aria-live="polite">
+</p>
+          </div>
+          <div class="booking-form__field booking-form__field--half">
+            <span class="booking-form__control"><input class="booking-form__input" id="bf-phone" name="your-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder=" " maxlength="40" required aria-describedby="bf-phone-error" /><label class="booking-form__label" for="bf-phone">Телефон</label></span>
+            <p class="booking-form__error" id="bf-phone-error" data-error="phone" aria-live="polite">
+</p>
+          </div>
+          <div class="booking-form__field booking-form__field--half" data-context-field="service">
+            <span class="booking-form__control"><select class="booking-form__input booking-form__select" id="bf-service" name="service-id"><option value="">Помогите выбрать услугу</option></select><label class="booking-form__label booking-form__label--static" id="bf-service-label" for="bf-service">Услуга</label><span class="booking-form__chevron" aria-hidden="true"></span></span>
+            <p class="booking-form__notice" data-booking-notice data-notice-for="service" role="status" aria-live="polite" hidden>
+</p>
+          </div>
+          <div class="booking-form__field booking-form__field--half" data-context-field="doctor">
+            <span class="booking-form__control"><select class="booking-form__input booking-form__select" id="bf-doctor" name="doctor-id"><option value="">Помогите выбрать врача</option></select><label class="booking-form__label booking-form__label--static" id="bf-doctor-label" for="bf-doctor">Врач</label><span class="booking-form__chevron" aria-hidden="true"></span></span>
+            <p class="booking-form__notice" data-booking-notice data-notice-for="doctor" role="status" aria-live="polite" hidden>
+</p>
+          </div>
+          <div class="booking-form__field">
+            <div class="booking-calendar" data-booking-calendar>
+              <input class="booking-calendar__value" id="bf-date" name="desired-date" type="date" aria-describedby="bf-date-error" />
+              <span class="booking-calendar__label" id="bf-date-label">Желаемая дата — необязательно</span>
+              <button class="booking-calendar__trigger" type="button" data-calendar-open aria-haspopup="dialog" aria-expanded="false" aria-controls="bf-date-picker" aria-labelledby="bf-date-label bf-date-display" aria-describedby="bf-date-error"><span id="bf-date-display" data-calendar-value>Выберите дату</span><span class="booking-calendar__icon" aria-hidden="true"></span></button>
+              <div class="booking-calendar__popup" id="bf-date-picker" data-calendar-popup role="dialog" aria-modal="false" aria-labelledby="bf-date-month" hidden>
+                <div class="booking-calendar__header">
+                  <button class="booking-calendar__nav booking-calendar__nav--prev" type="button" aria-label="Предыдущий месяц" data-calendar-prev></button>
+                  <span class="booking-calendar__title" id="bf-date-month" data-calendar-title aria-live="polite"></span>
+                  <button class="booking-calendar__nav" type="button" aria-label="Следующий месяц" data-calendar-next></button>
+                </div>
+                <div role="grid" aria-labelledby="bf-date-month">
+                  <div class="booking-calendar__week" role="row">
+                    <span class="booking-calendar__weekday" role="columnheader" aria-label="Понедельник">Пн</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Вторник">Вт</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Среда">Ср</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Четверг">Чт</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Пятница">Пт</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Суббота">Сб</span><span class="booking-calendar__weekday" role="columnheader" aria-label="Воскресенье">Вс</span>
+                  </div>
+                  <div class="booking-calendar__weeks" data-calendar-days role="rowgroup">
+</div>
+                </div>
+                <div class="booking-calendar__actions"><button class="booking-calendar__action" type="button" data-calendar-clear>Очистить дату</button><button class="booking-calendar__action" type="button" data-calendar-close>Закрыть</button>
+</div>
+              </div>
+            </div>
+            <p class="booking-form__error" id="bf-date-error" data-error="date" aria-live="polite">
+</p>
+          </div>
+          <fieldset class="booking-form__choices">
+            <legend class="booking-form__legend">Когда удобно прийти</legend>
+            <label class="booking-form__choice"><input class="booking-form__radio" type="radio" name="time-period" value="morning" checked /><span class="booking-form__choice-label">Утром</span></label>
+            <label class="booking-form__choice"><input class="booking-form__radio" type="radio" name="time-period" value="day" /><span class="booking-form__choice-label">Днём</span></label>
+            <label class="booking-form__choice"><input class="booking-form__radio" type="radio" name="time-period" value="evening" /><span class="booking-form__choice-label">Вечером</span></label>
+          </fieldset>
+          <div class="booking-form__field">
+            <div class="booking-form__consent"><input class="booking-form__checkbox" id="bf-consent" name="privacy-consent" type="checkbox" value="1" required aria-describedby="bf-consent-error" /><label for="bf-consent">Согласен(на) на <a class="booking-form__link" href="booking-consent.html" target="_blank" rel="noopener">обработку персональных данных</a> в соответствии с <a class="booking-form__link" href="https://ortogrand.ru/privacy" target="_blank" rel="noopener">политикой конфиденциальности</a>.</label>
+</div>
+            <p class="booking-form__error" id="bf-consent-error" data-error="consent" aria-live="polite">
+</p>
+          </div>
+          <input type="hidden" name="consent-version" value="draft-2026-12-15" />
+        </fieldset>
+        <p class="booking-form__alert corners corners--xs" role="alert" data-booking-alert hidden>
+</p>
+        <button class="button button--primary booking-form__submit" type="submit"><span data-submit-label>Записаться на приём</span><span class="booking-form__spinner" aria-hidden="true" hidden></span></button>
+      </form>
+      <div class="booking-form__success" data-booking-success role="region" aria-labelledby="bf-success-title" aria-describedby="bf-success-text" tabindex="-1" hidden>
+        <span class="booking-form__success-icon" aria-hidden="true"></span>
+        <h3 class="booking-form__success-title" id="bf-success-title">Заявка отправлена</h3>
+        <p class="booking-form__success-text" id="bf-success-text" data-success-text>Администратор свяжется с вами, чтобы согласовать дату и время приёма.</p>
+        <div class="booking-form__success-actions">
+          <button class="button button--primary" type="button" data-booking-success-close hidden>Закрыть</button>
+          <button class="button button--primary booking-form__reset" type="button" data-booking-reset>Записать ещё одного человека</button>
+        </div>
+      </div>
+    </template>
+    <!-- Мобильная панель звонка и записи -->
+    <div class="float-cta corners corners--xs" data-float-cta role="group" aria-label="Звонок и запись" aria-hidden="true" hidden inert>
+      <a class="float-cta__phone" href="tel:+79312452155" aria-label="Позвонить в клинику"></a>
+      <button class="button button--primary float-cta__button" type="button" data-booking-open>Записаться на приём</button>
+    </div>
+
+    <dialog class="booking-modal" data-booking-modal aria-labelledby="booking-modal-title" aria-describedby="booking-modal-description">
+      <div class="booking-modal__inner">
+        <button class="booking-modal__close" type="button" aria-label="Закрыть окно записи" data-booking-close></button>
+        <div class="booking-modal__intro">
+<h2 class="booking-modal__title" id="booking-modal-title">Запись на приём</h2>
+<p id="booking-modal-description">Администратор свяжется с вами, чтобы согласовать дату и время приёма.</p>
+</div>
+        <div data-booking-instance="modal">
+</div>
+      </div>
+    </dialog>
+  </body>
+</html>
