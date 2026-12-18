@@ -696,6 +696,48 @@ small {
   }
 }
 
+/* ----- Цветовая схема FAQ ----- */
+
+.accordion__item:where(.accordion--faq *) {
+  --accordion-focus-color: var(--color-secondary);
+  --accordion-icon-bg: var(--color-secondary);
+  --accordion-icon-hover: var(--color-secondary-hover);
+  --accordion-icon-active: var(--color-secondary-hover);
+  --accordion-arrow: var(--color-bg);
+}
+
+.accordion__item:where(.accordion--faq *):has([aria-expanded="true"]) {
+  --accordion-icon-bg: var(--color-bg);
+  --accordion-icon-hover: var(--color-secondary-soft);
+  --accordion-icon-active: var(--color-border);
+  --accordion-arrow: var(--color-secondary);
+
+  background-color: var(--color-secondary);
+}
+
+.accordion__trigger:where(.accordion--faq *) {
+  --accordion-icon-color: var(--accordion-icon-bg);
+}
+
+.accordion__icon:where(.accordion--faq *) {
+  color: var(--accordion-arrow);
+}
+
+.accordion__link:where(.accordion--faq *),
+.accordion__link:where(.accordion--faq *):visited {
+  color: inherit;
+}
+
+@media (hover: hover) {
+  .accordion__trigger:where(.accordion--faq *):hover {
+    --accordion-icon-color: var(--accordion-icon-hover);
+  }
+}
+
+.accordion__trigger:where(.accordion--faq *):active {
+  --accordion-icon-color: var(--accordion-icon-active);
+}
+
 /* ----- Появление и скрытие блоков ----- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1467,6 +1509,45 @@ html:has(.booking-modal[open]) { overflow: hidden; }
 .booking-calendar__day:not(:disabled):active { color: var(--color-bg); background: var(--color-accent-active); }
 @keyframes booking-calendar-appear { from { opacity: 0; translate: 0 calc(0rem - var(--u) * 2); } to { opacity: 1; translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .booking-calendar__popup { animation: none; } }
+
+/* ----- Краткие контакты для внутренних страниц ----- */
+
+.contacts-strip__inner {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+  padding-block-start: calc(var(--u) * 6);
+  border-block-start: 1px solid var(--color-border);
+}
+
+.contacts-strip__item {
+  justify-self: start;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.contacts-strip__item:nth-child(2) { justify-self: center; }
+.contacts-strip__item:last-child { justify-self: end; }
+
+.contacts-strip__label {
+  margin-block-end: calc(var(--u) * 3);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+
+.contacts-strip__phone { color: var(--color-accent); }
+
+@media (hover: hover) {
+  .contacts-strip__phone:hover { color: var(--color-accent-hover); }
+}
+
+.contacts-strip__phone:active { color: var(--color-accent-active); }
+
+@media (max-width: 767px) {
+  .contacts-strip__inner { grid-template-columns: minmax(0, 1fr); }
+  .contacts-strip__item:nth-child(2),
+  .contacts-strip__item:last-child { justify-self: start; }
+}
 
 /* ----- Общий подвал ----- */
 
