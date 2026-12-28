@@ -1,0 +1,22 @@
+/* ========== Страница просмотра анимации знака ========== */
+
+.preloader-preview {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: calc(var(--u) * 8);
+  min-block-size: 100svh;
+  padding: calc(var(--u) * 8) var(--container-padding);
+}
+
+.preloader-preview__stage {
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+}
+
+.preloader-preview__logo {
+  inline-size: clamp(10rem, 24vw, 15rem);
+  block-size: auto;
+  color: var(--color-accent);
+}

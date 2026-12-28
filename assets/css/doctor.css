@@ -1,0 +1,604 @@
+/* ========== Профиль врача ========== */
+
+/* ----- Единый профиль по макету: информация слева, портрет и цитата справа ----- */
+.hero {
+  padding-block-start: max(calc(var(--u) * 4), calc(var(--section-space) - var(--u) * 20));
+}
+.hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: start;
+  gap: var(--grid-gap);
+}
+.hero__copy,
+.hero__aside {
+  display: grid;
+  align-content: start;
+  min-inline-size: 0;
+  gap: calc(var(--u) * 6);
+}
+.hero__title {
+  --font-size-doctor-name: clamp(1.75rem, 3.1vw, 3.75rem);
+
+  font-size: var(--font-size-doctor-name);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(var(--u) * 2) calc(var(--u) * 6);
+  font-size: var(--font-size-lead);
+  color: var(--color-accent);
+}
+.hero__description { font-size: var(--font-size-lead); }
+.hero__cta { justify-self: start; margin-block-end: calc(var(--u) * 6); }
+.hero__portrait {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  /* Одиночный крупный угол повторяет макет, а не стандартную диагональную пару. */
+  border-radius: var(--radius-lg-sharp) var(--radius-lg-blunt) var(--radius-lg-sharp) var(--radius-lg-sharp);
+  background: var(--color-secondary-soft);
+}
+.hero__photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.hero__quote {
+  display: grid;
+  gap: calc(var(--u) * 6);
+  padding: clamp(1.5rem, 2.1vw, 2.5rem);
+  border-radius: var(--radius-lg-sharp) var(--radius-lg-sharp) var(--radius-lg-blunt) var(--radius-lg-sharp);
+  background: var(--color-secondary-soft);
+  font-size: var(--font-size-lead);
+}
+.accordion__heading { font-size: var(--font-size-h3); }
+.hero__procedures { display: grid; justify-items: start; gap: calc(var(--u) * 3); }
+@media (max-width: 1023px) {
+  .hero__inner { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
+  .hero__copy,
+  .hero__aside { display: contents; }
+  .hero__title { order: 1; white-space: normal; }
+  .hero__portrait { order: 2; inline-size: 100%; }
+  .hero__meta { order: 3; inline-size: 100%; }
+  .hero__description { order: 4; }
+  .hero__cta { order: 5; align-self: start; margin-block-end: 0; }
+  .accordion { order: 6; inline-size: 100%; }
+  .hero__quote { order: 7; }
+}
+
+/* ----- Ссылки на каталог ----- */
+.doctor-link {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--u);
+}
+@media (hover: hover) {
+  .doctor-link:hover { color: var(--color-accent-hover); text-decoration: none; }
+}
+.doctor-link:active { color: var(--color-accent-active); }
+
+/* ----- Отзывы: готовая карточка главной и общий слайдер ----- */
+.reviews__inner { display: grid; gap: var(--grid-gap); }
+.reviews__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 6); }
+.reviews__list {
+  --slider-track-outset: 0rem;
+  --track-pad: var(--u);
+
+  gap: var(--grid-gap);
+}
+.reviews__card {
+  display: grid;
+  flex: 0 0 calc((100% - var(--grid-gap) * 2) / 3);
+  align-content: start;
+  gap: calc(var(--u) * 5);
+  padding: clamp(calc(var(--u) * 4), 2vw, calc(var(--u) * 6));
+  border: 1px solid var(--color-text);
+  background: transparent;
+  scroll-snap-align: start;
+}
+.reviews__card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: calc(var(--u) * 3) calc(var(--u) * 4); }
+.reviews__author { min-inline-size: 0; overflow-wrap: anywhere; }
+.reviews__name { font-weight: var(--font-weight-semibold); }
+.reviews__date { display: block; font-size: var(--font-size-caption); color: var(--color-text-muted); }
+.reviews__stars {
+  display: inline-block;
+  flex-shrink: 0;
+  inline-size: 5em;
+  block-size: 1em;
+  color: var(--color-accent);
+  background: currentColor;
+  mask: url('../icons/icon-star.svg') left center / 1em 1em repeat-x;
+}
+.reviews__score { display: flex; align-items: center; font-size: var(--font-size-lead); }
+.reviews__actions { display: flex; justify-content: end; }
+@media (max-width: 1023px) {
+  .reviews__card { flex-basis: calc((100% - var(--grid-gap)) / 2); }
+}
+@media (max-width: 767px) {
+  .reviews__card { flex-basis: 100%; --corner-sharp: var(--radius-sm-sharp); --corner-blunt: var(--radius-sm-blunt); }
+}
+
+/* ----- Результат: существующая история пациента ----- */
+.cases__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.cases__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: calc(var(--u) * 6);
+}
+.cases__story { display: grid; gap: calc(var(--u) * 3); }
+
+.cases__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 4) calc(var(--u) * 10);
+}
+
+.cases__meta-label {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.cases__meta-value {
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cases__cta { justify-self: start; align-self: end; }
+
+.cases__compare {
+  --compare-position: 50%;
+  --cases-knob-scale: 1;
+
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  align-self: start;
+  inline-size: 100%;
+  aspect-ratio: 1568 / 1003;
+  max-block-size: 40rem;
+  overflow: hidden;
+  background-color: var(--color-secondary-soft);
+  user-select: none;
+}
+
+.cases__compare[data-compare-ready] {
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.cases__compare[data-dragging] {
+  --cases-knob-scale: 1.08;
+
+  cursor: grabbing;
+}
+
+.cases__image {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.cases__image--before {
+  clip-path: inset(0 calc(100% - var(--compare-position)) 0 0);
+}
+
+.cases__label {
+  position: absolute;
+  inset-block-end: calc(var(--u) * 4);
+  padding: calc(var(--u) * 2) calc(var(--u) * 4);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  pointer-events: none;
+}
+
+.cases__label--before {
+  inset-inline-start: calc(var(--u) * 9);
+}
+
+.cases__label--after {
+  inset-inline-end: calc(var(--u) * 9);
+}
+
+.cases__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--compare-position);
+  inline-size: 0;
+  border-inline-start: 1px solid var(--color-bg);
+  border-inline-end: 1px solid var(--color-bg);
+  translate: -50% 0;
+  pointer-events: none;
+}
+
+.cases__knob {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-start: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u);
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: var(--radius-full);
+  translate: -50% -50%;
+  scale: var(--cases-knob-scale);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  outline: 2px var(--cases-knob-outline-style, none) var(--color-accent);
+  outline-offset: 2px;
+  transition: scale var(--duration-base) var(--ease-out);
+}
+
+.cases__knob::before,
+.cases__knob::after {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background-color: currentColor;
+  mask: url("../icons/icon-arrow-right.svg") center / contain no-repeat;
+}
+
+.cases__knob::before {
+  mask-image: url("../icons/icon-arrow-left.svg");
+}
+
+.cases__range {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cases__compare:has(:focus-visible) {
+  --cases-knob-outline-style: solid;
+}
+
+@media (hover: hover) {
+  .cases__compare[data-compare-ready]:hover {
+    --cases-knob-scale: 1.08;
+  }
+}
+
+@media (max-width: 768px) {
+  .cases__compare {
+    --corner-sharp: var(--radius-sm-sharp);
+    --corner-blunt: var(--radius-sm-blunt);
+  }
+}
+
+@media (max-width: 767px) {
+  .cases__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: calc(var(--u) * 8);
+  }
+
+  .cases__intro { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cases__knob {
+    transition: none;
+  }
+}
+
+
+.cases__doctor {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: var(--u);
+}
+
+
+@media (hover: hover) {
+  .cases__doctor:hover { color: var(--color-accent-hover); }
+}
+.cases__doctor:active { color: var(--color-accent-active); }
+
+/* ----- Другие врачи: карточки из каталога ----- */
+.doctor-colleagues__inner { display: grid; gap: var(--grid-gap); }
+.doctor-colleagues__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 6); }
+.doctor-colleagues__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); align-items: start; }
+@media (max-width: 1023px) {
+  .doctor-colleagues__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .doctor-colleagues__list { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ----- Карточки врачей по макету: фото и вложенная панель ----- */
+.specialist {
+  --specialist-inset: calc(var(--u) * 2);
+  --specialist-panel-padding: calc(var(--u) * 5);
+
+  min-inline-size: 0;
+  block-size: var(--specialist-card-height, auto);
+  overflow: hidden;
+  background-color: var(--color-secondary);
+}
+.specialist[data-mirrored="true"] {
+  border-radius: var(--corner-sharp) var(--corner-blunt) var(--corner-sharp) var(--corner-blunt);
+}
+.specialist[data-wide="true"] {
+  grid-column: span 2;
+}
+.specialist__link {
+  display: flex;
+  flex-direction: column;
+  block-size: 100%;
+  padding: var(--specialist-inset);
+}
+.specialist__link[data-wide="true"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.specialist__portrait {
+  --specialist-photo-width: 81%;
+  --specialist-photo-bottom: calc(var(--u) * 4);
+  /* Запас сверху сохраняется и при увеличении от нижнего края фото. */
+  --specialist-photo-height: calc((100% - var(--specialist-photo-bottom) - var(--u)) / var(--hover-zoom));
+
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 auto;
+  aspect-ratio: 4 / 3;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+}
+.specialist__portrait[data-wide="true"] {
+  --specialist-photo-fit: contain;
+  --specialist-photo-position: center bottom;
+  --specialist-photo-height: calc(100% + var(--specialist-inset));
+  --specialist-photo-width: calc(100% + var(--specialist-inset) * 2);
+  --specialist-photo-bottom: calc(0rem - var(--specialist-inset));
+
+  aspect-ratio: auto;
+  overflow: visible;
+}
+.specialist__photo {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: var(--specialist-photo-bottom, 0rem);
+  inline-size: var(--specialist-photo-width, 100%);
+  block-size: var(--specialist-photo-height, 100%);
+  object-fit: var(--specialist-photo-fit, cover);
+  object-position: var(--specialist-photo-position, center top);
+  translate: -50% 0;
+  transform: var(--specialist-photo-transform, scale(1));
+  transform-origin: bottom center;
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+.specialist__badge {
+  --corner-sharp: max(var(--u), calc(var(--radius-md-sharp) - var(--specialist-inset) - var(--u) * 4));
+  --corner-blunt: max(var(--u), calc(var(--radius-md-blunt) - var(--specialist-inset) - var(--u) * 4));
+
+  position: absolute;
+  inset-block-start: calc(var(--u) * 4);
+  inset-inline-start: calc(var(--u) * 4);
+  z-index: 1;
+  max-inline-size: calc(100% - var(--u) * 4);
+  padding: var(--u) calc(var(--u) * 6);
+  color: var(--color-bg);
+  background-color: var(--color-accent);
+  font-size: var(--font-size-caption);
+}
+.specialist__body {
+  --corner-sharp: max(var(--u), calc(var(--radius-md-sharp) - var(--specialist-inset)));
+  --corner-blunt: max(var(--u), calc(var(--radius-md-blunt) - var(--specialist-inset)));
+
+  position: relative;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr auto;
+  gap: calc(var(--u) * 2) calc(var(--u) * 4);
+  min-inline-size: 0;
+  margin-block-start: calc(var(--u) * -4);
+  padding: calc(var(--u) * 4) var(--specialist-panel-padding);
+  background-color: var(--color-secondary-soft);
+}
+.specialist__body[data-mirrored="true"] {
+  border-radius: var(--corner-sharp) var(--corner-blunt) var(--corner-sharp) var(--corner-blunt);
+}
+.specialist__body[data-wide="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto auto;
+  margin-block-start: 0;
+}
+.specialist__experience {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-light);
+}
+.specialist__experience[data-wide="true"] {
+  --font-size-specialist-years: calc(var(--font-size-h1) * 1.5);
+  --specialist-short-display: none;
+  --specialist-large-display: grid;
+
+  color: var(--color-text);
+  font-weight: var(--font-weight-regular);
+}
+.specialist__experience-short {
+  display: var(--specialist-short-display, inline);
+}
+.specialist__experience-large {
+  display: var(--specialist-large-display, none);
+  justify-items: end;
+}
+.specialist__years {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-specialist-years, var(--font-size-h2));
+  font-weight: var(--font-weight-regular);
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+.specialist__years-label {
+  font-size: var(--font-size-caption);
+}
+.specialist__copy {
+  display: grid;
+  grid-column: 1;
+  grid-row: 2;
+  align-content: end;
+  gap: var(--u);
+  min-inline-size: 0;
+}
+.specialist__name {
+  font-size: var(--font-size-h3);
+}
+.specialist__role {
+  font-size: var(--font-size-small);
+}
+.specialist__tags {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: start;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+}
+.specialist__tag {
+  --corner-sharp: calc(var(--radius-xs-sharp) - var(--u));
+  --corner-blunt: calc(var(--radius-xs-blunt) - var(--u));
+
+  display: block;
+  padding: var(--u) calc(var(--u) * 3);
+  background-color: var(--color-bg);
+  font-size: var(--font-size-caption);
+}
+.specialist__button {
+  --specialist-button-sharp: max(var(--u), calc(var(--radius-md-sharp) - var(--specialist-inset) - var(--specialist-panel-padding)));
+  --specialist-button-blunt: max(var(--u), calc(var(--radius-md-blunt) - var(--specialist-inset) - var(--specialist-panel-padding)));
+
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  width: 100%;
+  margin-block-start: calc(var(--u) * 4);
+  border-radius: var(--specialist-button-blunt) var(--specialist-button-sharp)
+    var(--specialist-button-blunt) var(--specialist-button-sharp);
+  background-color: var(--specialist-button-bg, var(--color-accent));
+}
+.specialist__button[data-mirrored="true"] {
+  border-radius: var(--specialist-button-sharp) var(--specialist-button-blunt)
+    var(--specialist-button-sharp) var(--specialist-button-blunt);
+}
+.specialist:focus-within {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.specialist__link:focus-visible {
+  --specialist-button-bg: var(--color-accent-hover);
+}
+@media (hover: hover) {
+  .specialist__link:hover {
+    --specialist-button-bg: var(--color-accent-hover);
+  }
+}
+.specialist__link:active {
+  --specialist-button-bg: var(--color-accent-active);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .specialist:hover {
+    --specialist-photo-transform: scale(var(--hover-zoom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .specialist__photo {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ----- Готовая композиция секции записи ----- */
+.booking {
+  --grid-gap: clamp(2rem, 5vw, 5rem);
+}
+
+.booking__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--grid-gap);
+}
+
+.booking__figure {
+  min-inline-size: 0;
+}
+
+.booking__figure[data-height-fixed] {
+  align-self: start;
+  block-size: var(--booking-image-height);
+}
+
+.booking__image {
+  inline-size: 100%;
+  block-size: 0;
+  min-block-size: 100%;
+  object-fit: cover;
+}
+
+.booking__content {
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 6);
+  min-inline-size: 0;
+}
+
+.booking__intro {
+  display: grid;
+  gap: calc(var(--u) * 6);
+}
+
+.booking__title {
+  max-inline-size: 32rem;
+}
+
+.booking__text {
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 1023px) {
+  .booking__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking__figure {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .booking__text {
+    justify-self: stretch;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}

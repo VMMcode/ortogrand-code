@@ -39,6 +39,65 @@ function saveDraft() {
 function clearStorage() {
   try { sessionStorage.removeItem(storageKey); } catch { storageAvailable = false; }
 }
+const messageStates = new WeakMap();
+function setMessage(box, text = '', visible = Boolean(text)) {
+  if (!box) return;
+  const previous = messageStates.get(box);
+  if (previous?.text === text && previous.visible === visible) return;
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const measure = () => {
+    const style = getComputedStyle(box);
+    const displayed = style.display !== 'none';
+    const frame = { height: `${box.getBoundingClientRect().height / rem}rem`, opacity: displayed ? style.opacity : '0' };
+    for (const property of ['marginBlockStart', 'marginBlockEnd', 'paddingBlockStart', 'paddingBlockEnd', 'borderTopWidth', 'borderBottomWidth']) {
+      frame[property] = `${(displayed ? parseFloat(style[property]) || 0 : 0) / rem}rem`;
+    }
+    return frame;
+  };
+  const start = measure();
+  previous?.animation?.cancel();
+  const state = { text, visible, animation: null };
+  messageStates.set(box, state);
+  const finish = () => {
+    if (messageStates.get(box) !== state) return;
+    box.hidden = !visible;
+    box.textContent = text;
+    box.removeAttribute('data-message-animating');
+    state.animation = null;
+  };
+  box.inert = !visible;
+  box.setAttribute('aria-hidden', String(!visible));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof box.animate !== 'function') {
+    finish();
+    return;
+  }
+  if (visible) {
+    box.textContent = text;
+    box.hidden = false;
+  } else if (start.height === '0rem') {
+    finish();
+    return;
+  }
+  const parentStyle = getComputedStyle(box.parentElement);
+  // Нулевая строка grid сохраняет gap: компенсируем его до полного закрытия.
+  const gap = parentStyle.display === 'grid' ? (parseFloat(parentStyle.rowGap) || 0) / rem : 0;
+  const collapsed = {
+    height: '0rem', opacity: '0', marginBlockStart: `${-gap}rem`, marginBlockEnd: '0rem',
+    paddingBlockStart: '0rem', paddingBlockEnd: '0rem', borderTopWidth: '0rem', borderBottomWidth: '0rem',
+  };
+  const end = visible ? measure() : collapsed;
+  const from = start.height === '0rem' ? collapsed : start;
+  const style = getComputedStyle(box);
+  const duration = style.getPropertyValue('--duration-base').trim();
+  const milliseconds = parseFloat(duration) * (duration.endsWith('ms') ? 1 : 1000);
+  box.setAttribute('data-message-animating', '');
+  const animation = box.animate([from, end], {
+    duration: milliseconds || 300, easing: style.getPropertyValue('--ease-out').trim(),
+  });
+  state.animation = animation;
+  animation.onfinish = finish;
+}
+
 function setNotice(text) { notice = text; }
 function control(form, key) { return form.elements.namedItem(names[key]); }
 function setModalSuccess(item, value) {
@@ -76,7 +135,10 @@ function enhanceSelect(select) {
     list.id = `${select.id}-listbox`;
     list.setAttribute('role', 'listbox');
     list.setAttribute('aria-labelledby', `${select.id}-label`);
-    custom.querySelectorAll('.option').forEach(option => option.classList.add('booking-form__select-option'));
+    custom.querySelectorAll('.option').forEach((option, index) => {
+      option.classList.add('booking-form__select-option');
+      option.toggleAttribute('data-corner-flip', index % 2 === 1);
+    });
     function syncAria() {
       const open = custom.classList.contains('open');
       custom.setAttribute('aria-expanded', String(open));
@@ -190,15 +252,17 @@ function render() {
     }
     control(item.form, 'date').min = localDate();
     control(item.form, 'consent').checked = draft.consent;
-    item.form.querySelectorAll(`[name="${names.time}"]`).forEach(input => { input.checked = input.value === draft.time; });
+    item.form.querySelectorAll(`[name="${names.time}"]`).forEach((input, index) => {
+      input.checked = input.value === draft.time;
+      input.closest('.booking-form__choice')?.toggleAttribute('data-corner-flip', index % 2 === 1);
+    });
     buildOptions(item, 'service', options.services);
     buildOptions(item, 'doctor', options.doctors);
     item.selects.service.disabled(pending || (item.context !== 'both' && item.context !== 'service'));
     item.selects.doctor.disabled(pending || (item.context !== 'both' && item.context !== 'doctor'));
     item.calendar.update();
     item.host.querySelectorAll('[data-booking-notice]').forEach(box => {
-      box.textContent = notice;
-      box.hidden = !notice || box.dataset.noticeFor !== (item.context === 'both' ? draft.lastChoice : item.context);
+      setMessage(box, notice, Boolean(notice) && box.dataset.noticeFor === (item.context === 'both' ? draft.lastChoice : item.context));
     });
   }
 }
@@ -206,7 +270,7 @@ function showError(item, key, text) {
   const input = control(item.form, key);
   const error = item.form.querySelector(`[data-error="${key}"]`);
   if (!input || !error) return;
-  error.textContent = text;
+  setMessage(error, text);
   if (key === 'date') item.calendar?.invalid(Boolean(text));
   if (text) input.setAttribute('aria-invalid', 'true');
   else if (key !== 'consent' && input.value) input.setAttribute('aria-invalid', 'false');
@@ -219,7 +283,7 @@ function clearErrors(item) {
   }
   item.touched.clear();
   item.edited.clear();
-  item.host.querySelector('[data-booking-alert]').hidden = true;
+  setMessage(item.host.querySelector('[data-booking-alert]'));
 }
 function setBusy(value) {
   pending = value;
@@ -364,7 +428,7 @@ for (const host of hosts) {
     if (pending) return;
     const errors = validateDraft(draft);
     const alert = form.querySelector('[data-booking-alert]');
-    alert.hidden = true;
+    setMessage(alert);
     ['name', 'phone', 'date', 'consent'].forEach(key => { item.touched.add(key); showError(item, key, errors[key] || ''); });
     const first = Object.keys(errors)[0];
     if (first) { if (first === 'date') item.calendar.focus(); else control(form, first).focus(); return; }
@@ -374,10 +438,10 @@ for (const host of hosts) {
     await new Promise(resolve => setTimeout(resolve, 1400));
     setBusy(false);
     if (!navigator.onLine || outcome === 'network-error' || outcome === 'server-error') {
-      alert.textContent = !navigator.onLine || outcome === 'network-error'
+      const message = !navigator.onLine || outcome === 'network-error'
         ? 'Нет связи с сервером. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.'
         : 'Не удалось обработать заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.';
-      alert.hidden = false;
+      setMessage(alert, message);
     } else success(item, true);
   });
 }
@@ -428,7 +492,13 @@ if (dialog) {
     burger?.click();
     // Prevent the mobile virtual keyboard from opening automatically.
     dialog.querySelector('[data-booking-close]').setAttribute('autofocus', '');
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) {
+      const root = document.documentElement;
+      const scrollbarWidth = Math.max(0, window.innerWidth - root.clientWidth);
+      const rootFontSize = parseFloat(getComputedStyle(root).fontSize);
+      root.style.setProperty('--booking-scrollbar-width', `${scrollbarWidth / rootFontSize}rem`);
+      dialog.showModal();
+    }
     dialog.scrollTop = 0;
     // Keep initial focus on close, as opposed to auto-focusing a text field.
   });
@@ -446,8 +516,7 @@ for (const type of ['wpcf7mailsent', 'wpcf7mailfailed', 'wpcf7spam', 'wpcf7inval
     if (type === 'wpcf7mailsent') success(item, false);
     else if (type !== 'wpcf7invalid') {
       const alert = item.host.querySelector('[data-booking-alert]');
-      alert.textContent = 'Не удалось отправить заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.';
-      alert.hidden = false;
+      setMessage(alert, 'Не удалось отправить заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.');
     }
   });
 }
