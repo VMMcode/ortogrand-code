@@ -16,90 +16,69 @@
   max-inline-size: none;
 }
 
-/* ----- Первый экран ----- */
-.hero {
-  /* Учитываем утверждённые отступы хлебных крошек. */
-  padding-block-start: max(
-    calc(var(--u) * 4),
-    calc(var(--section-space) - var(--u) * 20)
-  );
-}
-
+/* ----- Компактный первый экран ----- */
+.hero { padding-block-start: max(calc(var(--u) * 4), calc(var(--section-space) - var(--u) * 20)); }
 .hero__inner {
   display: grid;
-  gap: var(--grid-gap);
-}
-
-.hero__layout {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   align-items: start;
   gap: var(--grid-gap);
 }
 .hero__copy {
   display: flex;
   flex-direction: column;
-  align-self: stretch;
   align-items: flex-start;
-  gap: calc(var(--u) * 6);
+  align-self: stretch;
+  grid-column: 1 / span 7;
+  gap: calc(var(--u) * 4);
   min-inline-size: 0;
 }
-.hero__cta {
-  margin-block-start: auto;
+.hero__portrait {
+  position: relative;
+  grid-column: 9 / span 4;
+  block-size: clamp(28.75rem, 34vw, 31.25rem);
+  max-block-size: calc(100svh - var(--header-height) - var(--u) * 12);
+  overflow: hidden;
+  background: var(--color-secondary);
+}
+.hero__photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: top;
 }
 .hero__title {
-  --font-size-doctor-name: clamp(2rem, 3.8vw, 4.5rem);
+  --font-size-doctor-name: clamp(1.75rem, 2.4vw, 3rem);
 
   font-size: var(--font-size-doctor-name);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
 }
-.hero__lead {
-  max-inline-size: 44rem;
-  font-size: var(--font-size-lead);
-  color: var(--color-text-muted);
-}
-.hero__portrait {
-  overflow: hidden;
-  background-color: var(--color-secondary-soft);
-}
-.hero__image {
-  inline-size: 100%;
-  max-block-size: 32rem;
-  aspect-ratio: 1;
-  object-fit: contain;
-  object-position: center bottom;
-}
-@media (max-width: 1023px) {
-  .hero__layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .hero__copy {
-    align-self: start;
-  }
-  .hero__cta {
-    margin-block-start: 0;
-  }
-}
-@media (max-width: 639px) {
-  .hero__title {
-    --font-size-doctor-name: clamp(2rem, 7.5vw, 3rem);
-  }
-}
-
-.hero__fact {
-  font-size: var(--font-size-lead);
-}
-
-.hero__role {
-
-  font-size: var(--font-size-lead);
-
-  color: var(--color-accent);
-
-}
-.hero__facts {
+.hero__meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--u) * 2) calc(var(--u) * 6);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  inline-size: 100%;
+  font-size: var(--font-size-lead);
+  color: var(--color-accent);
+  white-space: nowrap;
+}
+.hero__experience { font-weight: var(--font-weight-medium); }
+.hero__badges { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2); }
+.hero__badge { padding: calc(var(--u) * 2) calc(var(--u) * 3); font-size: var(--font-size-small); background: var(--color-secondary-soft); }
+.hero__lead { font-size: var(--font-size-body); }
+.hero__cta { margin-block-start: auto; }
+@media (max-width: 1023px) {
+  .hero__inner { grid-template-columns: minmax(0, 1fr); }
+  .hero__copy { grid-column: auto; }
+  .hero__portrait { grid-column: auto; grid-row: 1; block-size: clamp(16.25rem, 32vw, 20rem); max-block-size: none; }
+  .hero__cta { align-self: stretch; margin-block-start: 0; }
+}
+
+@media (max-width: 767px) {
+  .hero__title { --font-size-doctor-name: clamp(1rem, 4.6vw, 1.75rem); }
+  .hero__meta { font-size: var(--font-size-small); gap: calc(var(--u) * 2); }
 }
 
 /* ----- Навигация по разделам ----- */
@@ -188,109 +167,225 @@
   }
 }
 
-/* ----- Задачи пациента по преимуществам главной ----- */
-.advantages__inner {
-  display: grid;
-  gap: calc(var(--u) * 10);
-}
-
-.advantages__title {
-  letter-spacing: calc(var(--font-size-h2) * -0.045);
-}
-
-.advantages__list {
+/* ----- Задачи пациента по бенто спокойного приёма ----- */
+.doctor-care__inner { display: grid; gap: var(--grid-gap); }
+.doctor-care__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--grid-gap); }
+.doctor-care__card {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--grid-gap);
-}
-
-.advantages__item {
-  --font-size-advantages-card-title: clamp(1rem, 0.8rem + 0.4vw, 1.25rem);
-
-  display: flex;
-  flex: 1 1 calc((100% - var(--grid-gap) * 2) / 3);
-  min-inline-size: 0;
   flex-direction: column;
   gap: calc(var(--u) * 4);
+  min-inline-size: 0;
   padding: calc(var(--u) * 8);
+  background: var(--color-secondary-soft);
+}
+.doctor-care__card--accent { grid-row: span 2; color: var(--color-bg); background: var(--color-secondary); }
+.doctor-care__card--accent { border-radius: var(--corner-sharp) var(--corner-blunt) var(--corner-blunt) var(--corner-blunt); }
+.doctor-care__card:nth-child(2) { border-radius: var(--corner-sharp) var(--corner-blunt) var(--corner-sharp) var(--corner-blunt); }
+.doctor-care__card:nth-child(3) { border-radius: var(--corner-blunt) var(--corner-sharp) var(--corner-blunt) var(--corner-sharp); }
+@media (max-width: 1023px) {
+  .doctor-care__card:nth-child(odd) { border-radius: var(--corner-sharp) var(--corner-blunt) var(--corner-sharp) var(--corner-blunt); }
+  .doctor-care__card:nth-child(even) { border-radius: var(--corner-blunt) var(--corner-sharp) var(--corner-blunt) var(--corner-sharp); }
+}
+.doctor-care__number { font-family: var(--font-heading); font-size: var(--font-size-caption); }
+.doctor-care__list[data-layout="rows"] { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.doctor-care__card[data-layout="row"] {
+  grid-row: auto;
+  padding: calc(var(--u) * 6) 0;
+  border-block-end: 1px solid var(--color-border);
   color: var(--color-text);
-  background-color: var(--color-secondary-soft);
+  background: none;
 }
-
-.advantages__item--accent {
-  flex-basis: calc((100% - var(--grid-gap) * 2) / 3 * 2 + var(--grid-gap));
-  color: var(--color-bg);
-  background-color: var(--color-secondary);
-}
-
-.advantages__item-title {
-  font-size: var(--font-size-advantages-card-title);
-  font-weight: var(--font-weight-semibold);
-}
-
-.advantages__item-text {
-  font-size: var(--font-size-caption);
-}
-
-@media (max-width: 1024px) {
-  .advantages__inner {
-    gap: var(--grid-gap);
-  }
-}
-
 @media (max-width: 768px) {
-  .advantages__item-text {
-    font-size: var(--font-size-small);
-  }
-
-  .advantages__item {
-    --corner-sharp: var(--radius-sm-sharp);
-    --corner-blunt: var(--radius-sm-blunt);
-
-    flex-basis: 100%;
-    padding: calc(var(--u) * 6);
-  }
-
-  .advantages__item--accent {
-
-    flex-basis: 100%;
-
-  }
+  .doctor-care__list { grid-template-columns: minmax(0, 1fr); }
+  .doctor-care__card { --corner-sharp: var(--radius-sm-sharp); --corner-blunt: var(--radius-sm-blunt); grid-row: auto; padding: calc(var(--u) * 6); }
 }
 
-.advantages__services {
-
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: calc(var(--u) * 3) calc(var(--u) * 6);
-
-}
-
-/* ----- Подход: цитата по истории клиники ----- */
-.about-founders__inner {
+/* ----- Услуги: нумерованные строки по списку цен главной ----- */
+.doctor-services__inner { display: grid; gap: var(--grid-gap); }
+.doctor-services__list { display: grid; }
+.doctor-services__item { min-inline-size: 0; border-block-end: 1px solid var(--color-border); }
+.catalog-card {
   display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr) clamp(14rem, 22vw, 20rem);
+  align-items: center;
+  gap: var(--grid-gap);
+  padding-block: calc(var(--u) * 6);
+}
+.catalog-card__number { font-family: var(--font-heading); font-size: var(--font-size-catalog-number, var(--font-size-small)); color: var(--color-text-muted); }
+.catalog-card__copy { display: grid; gap: var(--catalog-copy-gap, calc(var(--u) * 2)); }
+.catalog-card__title { font-size: var(--font-size-catalog-title, var(--font-size-h3)); }
+.catalog-card__description { font-size: var(--font-size-catalog-description, var(--font-size-small)); color: var(--color-text-muted); }
+.catalog-card__footer { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 6); }
+.catalog-card__price { font-size: var(--font-size-body); color: var(--color-accent); font-variant-numeric: tabular-nums; }
+.catalog-card__arrow {
+  display: grid;
+  flex: 0 0 2.5rem;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-full);
+  color: var(--color-bg);
+  background: var(--catalog-arrow-bg, var(--color-secondary));
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+.catalog-card__arrow::before {
+  content: "";
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  background: currentColor;
+  mask: url("../icons/icon-arrow-right.svg") center / contain no-repeat;
+  rotate: var(--catalog-arrow-rotate, -45deg);
+  transition: rotate var(--duration-fast) var(--ease-out);
+}
+.catalog-card:focus-visible { --catalog-arrow-bg: var(--color-accent); }
+@media (hover: hover) {
+  .catalog-card:hover { --catalog-arrow-bg: var(--color-accent-hover); --catalog-arrow-rotate: 0deg; }
+}
+.catalog-card:active { --catalog-arrow-bg: var(--color-accent-active); }
+@media (max-width: 767px) {
+  .catalog-card { grid-template-columns: minmax(0, 1fr); gap: calc(var(--u) * 3); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-card__arrow, .catalog-card__arrow::before { transition: none; }
+}
+
+/* ----- Подход врача: тезис и основной текст по сетке FAQ ----- */
+.about-founders__inner { padding-block: var(--section-space); border-block: 1px solid var(--color-border); }
+.about-founders__message {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  grid-template-rows: auto 1fr;
   align-items: start;
   gap: var(--grid-gap);
 }
+.about-founders__title { grid-column: 1; grid-row: 1; }
+.about-founders__title-accent { display: block; }
+.about-founders__quote { display: grid; grid-column: 2; grid-row: 1 / span 2; gap: calc(var(--u) * 6); min-inline-size: 0; }
+.about-founders__opening {
+  --font-size-approach-thesis: clamp(1.25rem, 1.6vw, 1.5rem);
 
-.about-founders__message {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-approach-thesis);
+  line-height: var(--line-height-heading);
+  color: var(--color-accent);
+}
+.about-founders__paragraph { max-inline-size: 44rem; font-size: var(--font-size-lead); }
+.about-founders__author { display: flex; grid-column: 1; grid-row: 2; align-items: center; gap: calc(var(--u) * 4); min-inline-size: 0; font-size: var(--font-size-small); color: var(--color-text); }
+.about-founders__portrait {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  flex: 0 0 4.5rem;
+  inline-size: 4.5rem;
+  block-size: 4.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-full);
+  background: var(--color-secondary);
+  box-shadow: 0 0 0 var(--u) var(--color-secondary-soft);
+}
+.about-founders__avatar { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: center top; transform: scale(1.5); transform-origin: center top; }
+.about-founders__person { display: grid; gap: var(--u); min-inline-size: 0; }
+.about-founders__name { font-size: var(--font-size-h3); font-weight: var(--font-weight-medium); }
+@media (max-width: 1023px) {
+  .about-founders__message { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; }
+  .about-founders__quote { grid-column: 1; grid-row: 2; }
+  .about-founders__author { grid-column: 1; grid-row: 3; }
+}
+@media (max-width: 767px) {
+  .about-founders__opening { --font-size-approach-thesis: clamp(1rem, 1.28vw, 1.25rem); }
+}
+
+/* ----- Первый приём по уходу и рекомендациям страницы услуги ----- */
+.doctor-visit__inner {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+.doctor-visit__intro,
+.doctor-visit__note {
+  gap: calc(var(--u) * 6);
+  min-inline-size: 0;
+}
+.doctor-visit__intro {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+}
+.doctor-visit__list {
+  display: grid;
+}
+.doctor-visit__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: calc(var(--u) * 4);
-  padding: clamp(1.5rem, 2.1vw, 2.5rem);
+  padding-block: calc(var(--u) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+.doctor-visit__number {
+  font-family: var(--font-heading);
+  color: var(--color-accent);
+}
+.doctor-visit__button {
+  margin-block-start: auto;
+}
+.doctor-visit__note {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: clamp(1.5rem, 3vw, 3rem);
   background-color: var(--color-secondary-soft);
 }
-
-.about-founders__quote {
-  font-size: var(--font-size-lead);
-}
-
-.about-founders__author {
+.doctor-visit__details {
   display: grid;
-  gap: var(--u);
-  font-size: var(--font-size-caption);
+  gap: calc(var(--u) * 2);
+}
+.doctor-visit__price {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  color: var(--color-accent);
+}
+.doctor-visit__phone {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  margin-block-start: auto;
+}
+.doctor-visit__phone-label {
+  font-size: var(--font-size-small);
   color: var(--color-text-muted);
+}
+.doctor-visit__phone-link {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .doctor-visit__phone-link:hover {
+    color: var(--color-accent-hover);
+  }
+}
+.doctor-visit__phone-link:active {
+  color: var(--color-accent-active);
+}
+@media (prefers-reduced-motion: reduce) {
+  .doctor-visit__phone-link {
+    transition: none;
+  }
+}
+@media (max-width: 1023px) {
+  .doctor-visit__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .doctor-visit__intro,
+  .doctor-visit__note {
+    align-self: start;
+  }
+  .doctor-visit__button {
+    margin-block-start: 0;
+  }
 }
 
 /* ----- Образование по этапам лечения ----- */
@@ -300,10 +395,14 @@
   gap: var(--grid-gap);
 }
 .treatment-path__aside {
+  align-self: start;
   display: flex;
   flex-direction: column;
   gap: calc(var(--u) * 8);
 }
+.treatment-path__intro { display: grid; gap: calc(var(--u) * 4); }
+.treatment-path__lead { color: var(--color-text-muted); }
+.treatment-path__check { inline-size: 1em; block-size: 1em; background: currentColor; mask: url("../icons/icon-booking-check.svg") center / contain no-repeat; }
 .treatment-path__timeline {
   position: relative;
 }
@@ -364,11 +463,12 @@
   background: var(--color-accent);
   border-color: var(--color-accent);
 }
+.treatment-path__number--last { color: var(--color-bg); background: var(--color-accent); border-color: var(--color-accent); }
 .treatment-path__description {
   font-size: var(--font-size-small);
 }
 @media (max-width: 1023px) {
-  .treatment-path__inner {
+ .treatment-path__inner {
     grid-template-columns: minmax(0, 1fr);
   }
   .treatment-path__number {
@@ -389,102 +489,313 @@
   }
 }
 
-/* ----- Наука: карточки фактов по about-research ----- */
-.about-research__inner {
+/* ----- Дипломы: ряд реальных сканов с увеличением ----- */
+.doctor-diplomas {
   display: grid;
-  gap: calc(var(--u) * 10);
-}
-.about-research__patents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--grid-gap);
-}
-.about-research__patent {
-  display: flex;
-  flex: 1 1 calc((100% - var(--grid-gap)) / 2);
-  flex-direction: column;
-  min-inline-size: 0;
   gap: calc(var(--u) * 4);
-  padding: calc(var(--u) * 8);
-  color: var(--color-bg);
-  background-color: var(--color-secondary);
-}
-.about-research__patent-label {
-  font-size: var(--font-size-caption);
-  color: var(--color-text-muted-inverse);
-}
-.about-research__patent-title {
-  font-size: var(--font-size-h3);
-}
-.about-research__patent-info {
-  margin-block-start: auto;
-  font-size: var(--font-size-small);
-  color: var(--color-text-muted-inverse);
-}
-@media (max-width: 768px) {
-  .about-research__patent {
-    --corner-sharp: var(--radius-sm-sharp);
-    --corner-blunt: var(--radius-sm-blunt);
-    flex-basis: 100%;
-    padding: calc(var(--u) * 6);
-  }
 }
 
-/* ----- Ссылки на каталог ----- */
-.doctor-link,
-.reviews__platform {
+.doctor-diplomas__list {
+  display: flex;
+  gap: calc(var(--u) * 4);
+  padding: var(--u);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.doctor-diplomas__item {
+  flex: 0 0 clamp(10rem, 16vw, 14rem);
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
+.doctor-diplomas__link {
+  display: grid;
+  gap: calc(var(--u) * 3);
   color: var(--color-accent);
+}
+
+.doctor-diplomas__image {
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background-color: var(--color-secondary-soft);
+}
+
+.doctor-diplomas__caption {
+  font-size: var(--font-size-caption);
   text-decoration: underline;
   text-underline-offset: var(--u);
 }
+
 @media (hover: hover) {
-  .doctor-link:hover,
-  .reviews__platform:hover {
+  .doctor-diplomas__link:hover {
     color: var(--color-accent-hover);
-    text-decoration: none;
   }
 }
-.doctor-link:active,
-.reviews__platform:active {
+
+.doctor-diplomas__link:active {
   color: var(--color-accent-active);
 }
 
-/* ----- Отзывы: готовая карточка главной и общий слайдер ----- */
-.reviews__inner {
-  display: grid;
-  gap: var(--grid-gap);
+.doctor-diplomas__dialog {
+  inline-size: min(calc(100% - var(--u) * 8), 60rem);
+  max-block-size: calc(100svh - var(--u) * 8);
+  margin: auto;
+  padding: calc(var(--u) * 6);
+  border: 0;
+  color: var(--color-text);
+  background-color: var(--color-bg);
 }
+
+.doctor-diplomas__dialog[open] {
+  display: grid;
+  gap: calc(var(--u) * 4);
+}
+
+.doctor-diplomas__dialog::backdrop {
+  background-color: var(--color-overlay);
+}
+
+.doctor-diplomas__dialog-image {
+  inline-size: 100%;
+  max-block-size: calc(100svh - var(--u) * 40);
+  object-fit: contain;
+}
+
+.doctor-diplomas__dialog-caption {
+  font-size: var(--font-size-small);
+}
+
+.doctor-diplomas__dialog-close {
+  justify-self: end;
+}
+
+/* ----- Наука: фильтры врачей и нумерованные строки услуг ----- */
+.about-research__inner { display: grid; gap: var(--grid-gap); }
+.about-research__head { display: grid; gap: var(--grid-gap); }
+.about-research__patents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: var(--grid-gap); }
+.about-research__patent { display: flex; min-inline-size: 0; }
+.catalog-card--research {
+  --catalog-copy-gap: calc(var(--u) * 4);
+  --font-size-catalog-title: clamp(1.25rem, 1.6vw, 1.5rem);
+  --font-size-catalog-number: var(--font-size-caption);
+  --font-size-catalog-description: var(--font-size-body);
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 6);
+  background: var(--color-secondary-soft);
+}
+.catalog-card__arrow--research { margin-block-start: auto; align-self: flex-end; }
+.catalog-card__type {
+  --corner-sharp: calc(var(--radius-xs-sharp) - var(--u));
+  --corner-blunt: calc(var(--radius-xs-blunt) - var(--u));
+
+  display: block;
+  justify-self: start;
+  padding: var(--u) calc(var(--u) * 3);
+  font-size: var(--font-size-caption);
+  background: var(--color-bg);
+}
+.doctor-catalog__options { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2); padding: var(--u); }
+.doctor-catalog__option { display: flex; flex: 1 0 auto; }
+.doctor-catalog__filter {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(calc(var(--u) * 1), 0.85vw, calc(var(--u) * 2));
+  padding-inline: clamp(calc(var(--u) * 2), 1.7vw, calc(var(--u) * 4));
+  background: var(--color-secondary-soft);
+  font-size: var(--font-size-small);
+  transition: background-color var(--duration-fast) var(--ease-out), color var(--duration-fast) var(--ease-out);
+}
+.doctor-catalog__filter[aria-pressed="true"] { color: var(--color-bg); background: var(--color-accent); }
+@media (hover: hover) {
+  .doctor-catalog__filter:hover { color: var(--color-bg); background: var(--color-accent-hover); }
+}
+.doctor-catalog__filter:active { color: var(--color-bg); background: var(--color-accent-active); }
+@media (max-width: 767px) {
+  .about-research__head { grid-template-columns: minmax(0, 1fr); }
+  .about-research__patents { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ----- Отзывы по странице конкретной услуги ----- */
+.reviews__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
 .reviews__head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: calc(var(--u) * 6);
 }
-.reviews__list {
-  --slider-track-outset: 0rem;
-  --track-pad: var(--u);
 
+.reviews__title {
+  max-inline-size: calc(var(--font-size-h2) * 9);
+  letter-spacing: calc(var(--font-size-h2) * -0.045);
+}
+
+.reviews__rating {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--grid-gap);
+  align-items: center;
+  gap: calc(var(--u) * 2);
+  font-size: var(--font-size-small);
 }
-.reviews__list[data-reviews-slider] {
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
+
+.reviews__link {
+  padding-block: calc(var(--u) * 3);
+  font-size: var(--font-size-caption);
+  color: var(--color-bg);
+  background-color: var(--color-secondary);
+  white-space: nowrap;
 }
-.reviews__card {
+
+/* Чётность считаем по пункту списка, а не по вложенной ссылке. */
+.reviews__link:where(:nth-child(even) > *) {
+  border-radius: var(--radius-xs-blunt) var(--radius-xs-sharp)
+    var(--radius-xs-blunt) var(--radius-xs-sharp);
+}
+
+.reviews__source {
+  justify-self: end;
+  align-self: end;
+}
+
+.reviews__action {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 3);
+  padding-inline-start: calc(var(--u) * 3);
+  border-radius: var(--radius-full);
+  color: var(--color-bg);
+}
+
+.reviews__action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--review-arrow-bg, var(--color-secondary));
+  clip-path: inset(0 0 0 var(--review-action-inset, 0rem) round var(--radius-full));
+  transition: clip-path calc(var(--duration-slow) / 1.5) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out);
+}
+
+.reviews__more {
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+  opacity: var(--review-more-opacity, 1);
+  transform: translateX(var(--review-more-shift, 0rem));
+  transition: opacity calc(var(--duration-base) / 1.5) var(--ease-out),
+    transform calc(var(--duration-slow) / 1.5) var(--ease-out);
+  transition-delay: var(--review-more-delay, 0ms);
+}
+
+.reviews__arrow {
   display: grid;
-  flex: 1 1 calc((100% - var(--grid-gap)) / 2);
+  place-items: center;
+  flex: 0 0 2.5rem;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: var(--radius-full);
+}
+
+.reviews__arrow::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 1em;
+  background: currentColor;
+  mask: url("../icons/icon-arrow-right.svg") center / contain no-repeat;
+  transform: rotate(var(--review-arrow-rotation, 0deg));
+  transition: transform calc(var(--duration-slow) / 1.5) var(--ease-in-out);
+}
+
+@media (hover: hover) {
+  /* Подпись занимает место и до раскрытия, как в карточках врачей услуг. */
+  .reviews__card {
+    --review-action-inset: calc(100% - 2.5rem);
+    --review-more-opacity: 0;
+    --review-more-shift: calc(var(--u) * -2);
+    --review-arrow-rotation: -45deg;
+  }
+
+  .reviews__card:hover {
+    --review-arrow-bg: var(--color-accent-hover);
+    --review-action-inset: 0rem;
+    --review-more-opacity: 1;
+    --review-more-shift: 0rem;
+    --review-more-delay: calc(var(--duration-fast) / 1.5);
+    --review-arrow-rotation: 0deg;
+  }
+}
+
+.reviews__source:focus-visible {
+  --review-arrow-bg: var(--color-accent);
+  --review-action-inset: 0rem;
+  --review-more-opacity: 1;
+  --review-more-shift: 0rem;
+  --review-more-delay: calc(var(--duration-fast) / 1.5);
+  --review-arrow-rotation: 0deg;
+}
+
+.reviews__source:active {
+  --review-arrow-bg: var(--color-accent-active);
+}
+
+@media (max-width: 768px) {
+  .reviews__card {
+    --review-action-inset: 0rem;
+    --review-more-opacity: 1;
+    --review-more-shift: 0rem;
+    --review-arrow-rotation: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reviews__more,
+  .reviews__action::before,
+  .reviews__arrow::before {
+    transition: none;
+  }
+}
+
+/* Переход на площадку доступен по всей площади карточки. */
+.reviews__source::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.reviews__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 3);
+}
+
+.reviews__card {
+  flex: 1 1 20rem;
   min-inline-size: 0;
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
   align-content: start;
   gap: calc(var(--u) * 5);
   padding: clamp(calc(var(--u) * 4), 2vw, calc(var(--u) * 6));
-  border: 1px solid var(--color-text);
-  background: transparent;
-  scroll-snap-align: start;
+  background-color: var(--color-secondary-soft);
 }
+
 .reviews__card-head {
   display: flex;
   flex-wrap: wrap;
@@ -492,65 +803,100 @@
   align-items: center;
   gap: calc(var(--u) * 3) calc(var(--u) * 4);
 }
+
 .reviews__author {
   min-inline-size: 0;
   overflow-wrap: anywhere;
 }
+
 .reviews__name {
   font-weight: var(--font-weight-semibold);
 }
+
 .reviews__date {
   display: block;
   font-size: var(--font-size-caption);
   color: var(--color-text-muted);
 }
+
 .reviews__stars {
   display: inline-block;
   flex-shrink: 0;
   inline-size: 5em;
   block-size: 1em;
-  color: var(--color-accent);
-  background: currentColor;
-  mask: url('../icons/icon-star.svg') left center / 1em 1em repeat-x;
+  color: var(--color-secondary);
+  background-color: currentColor;
+  mask: url("../icons/icon-star.svg") left center / 1em 1em repeat-x;
 }
+
 .reviews__score {
   display: flex;
   align-items: center;
   font-size: var(--font-size-lead);
 }
-.reviews__platform {
-  font-size: var(--font-size-caption);
-}
-.reviews__card[data-reviews-slide] {
-  flex: 0 0 calc((100% - var(--grid-gap)) / 2);
-}
-.reviews__actions {
-  display: flex;
-  justify-content: end;
-}
-@media (max-width: 767px) {
-  .reviews__card[data-reviews-slide] {
-    flex-basis: 100%;
+
+@media (hover: hover) {
+  .reviews__link:hover {
+    background-color: var(--color-secondary-hover);
   }
+}
+
+.reviews__link:active {
+  background-color: var(--color-secondary-hover);
+}
+
+@media (max-width: 768px) {
   .reviews__card {
-    flex-basis: 100%;
     --corner-sharp: var(--radius-sm-sharp);
     --corner-blunt: var(--radius-sm-blunt);
   }
 }
 
-/* ----- Результат: существующая история пациента ----- */
+@media (max-width: 767px) {
+  .reviews__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .reviews__title {
+    max-inline-size: none;
+  }
+
+  .reviews__card:nth-child(odd) {
+    border-radius: var(--corner-sharp) var(--corner-blunt)
+      var(--corner-sharp) var(--corner-blunt);
+  }
+
+  .reviews__card:nth-child(even) {
+    border-radius: var(--corner-blunt) var(--corner-sharp)
+      var(--corner-blunt) var(--corner-sharp);
+  }
+
+  .reviews__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ----- Вопросы по общему FAQ ----- */
+.doctor-faq__inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--grid-gap); }
+.doctor-faq__intro { position: sticky; inset-block-start: calc(var(--header-height) + var(--u) * 6); display: grid; gap: calc(var(--u) * 6); }
+@media (max-width: 1023px) {
+  .doctor-faq__inner { grid-template-columns: minmax(0, 1fr); }
+  .doctor-faq__intro { position: static; }
+}
+
+/* ----- Результат: композиция истории с главной ----- */
 .cases__inner {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
   gap: var(--grid-gap);
 }
-
 .cases__intro {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: stretch;
   gap: calc(var(--u) * 6);
 }
 .cases__story {
@@ -578,7 +924,7 @@
 
   justify-self: start;
 
-  align-self: end;
+  margin-block-start: auto;
 
 }
 
@@ -591,7 +937,7 @@
   min-inline-size: 0;
   align-self: start;
   inline-size: 100%;
-  aspect-ratio: 1568 / 1003;
+  aspect-ratio: 16 / 10;
   max-block-size: 40rem;
   overflow: hidden;
   background-color: var(--color-secondary-soft);
@@ -746,40 +1092,41 @@
   color: var(--color-accent-active);
 }
 
-/* ----- Другие врачи: общий компонент doctor-card главной ----- */
+/* ----- Специалисты клиники: полный слайдер главной ----- */
 .doctors {
   container-type: inline-size;
 }
+
 .doctors__inner {
-  display: grid;
-  gap: var(--grid-gap);
+  --slider-track-outset: max(
+    var(--container-padding),
+    (100cqw - var(--container-max)) / 2
+  );
+
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
 }
+
 .doctors__head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: calc(var(--u) * 6);
+  gap: calc(var(--u) * 6) calc(var(--u) * 8);
 }
-.doctors__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--grid-gap);
+
+.doctors__nav {
+  flex-shrink: 0;
 }
-.doctor-card {
-  flex: 1 1 calc((100% - var(--grid-gap) * 2) / 3);
-  min-inline-size: 0;
-  width: auto;
-  max-width: none;
-}
-@media (max-width: 1023px) {
-  .doctor-card {
-    flex-basis: calc((100% - var(--grid-gap)) / 2);
+
+@media (max-width: 489px) {
+  .doctors__head {
+    flex-direction: column;
+    align-items: stretch;
   }
-}
-@media (max-width: 639px) {
-  .doctor-card {
-    flex-basis: 100%;
+
+  .doctors__nav {
+    align-self: flex-end;
   }
 }
 

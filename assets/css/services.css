@@ -29,6 +29,7 @@
   margin-block-start: auto;
 }
 .hero__title {
+  font-weight: var(--font-weight-medium);
   --font-size-services-title: clamp(2rem, 3.8vw, 4.5rem);
 
   font-size: var(--font-size-services-title);

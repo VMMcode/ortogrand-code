@@ -1,0 +1,454 @@
+/* ========== Страница «Акции» ========== */
+
+/* ----- Первый экран ----- */
+.hero {
+  /* Вычитаем примерную высоту однострочных крошек с их внешними отступами. */
+  padding-block-start: max(
+    calc(var(--u) * 4),
+    calc(var(--section-space) - var(--u) * 20)
+  );
+}
+.hero__inner {
+  display: grid;
+}
+.hero__layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  align-items: flex-start;
+  gap: calc(var(--u) * 6);
+  min-inline-size: 0;
+}
+.hero__cta {
+  margin-block-start: auto;
+}
+.hero__title {
+  font-weight: var(--font-weight-medium);
+  --font-size-sales-title: clamp(2rem, 3.8vw, 4.5rem);
+
+  font-size: var(--font-size-sales-title);
+}
+.hero__lead {
+  max-inline-size: 44rem;
+  font-size: var(--font-size-lead);
+  color: var(--color-text-muted);
+}
+.hero__image {
+  inline-size: 100%;
+  max-block-size: 32rem;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 1023px) {
+  .hero__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero__copy {
+    align-self: start;
+  }
+  .hero__cta {
+    margin-block-start: 0;
+  }
+}
+@media (max-width: 639px) {
+  .hero__title {
+    --font-size-sales-title: clamp(2rem, 7.5vw, 3rem);
+  }
+}
+
+/* ----- Навигация по ситуациям ----- */
+.sales-navigation {
+  padding-block: var(--section-space);
+}
+.sales-navigation__inner {
+  display: grid;
+  gap: calc(var(--u) * 5);
+  min-inline-size: 0;
+}
+.sales-navigation__title {
+  font-size: var(--font-size-h3);
+}
+.sales-navigation__nav {
+  min-inline-size: 0;
+}
+.sales-navigation__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+  padding: var(--u);
+}
+.sales-navigation__item {
+  display: flex;
+  flex: 1 0 auto;
+  min-inline-size: 0;
+}
+.sales-navigation__chip {
+  min-inline-size: 0;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(var(--u), 0.85vw, calc(var(--u) * 2));
+  padding-inline: clamp(calc(var(--u) * 2), 1.7vw, calc(var(--u) * 4));
+  background-color: var(--color-secondary-soft);
+  font-size: var(--font-size-small);
+  text-align: center;
+  transition: color var(--duration-fast) var(--ease-out), background-color var(--duration-fast) var(--ease-out);
+}
+@media (hover: hover) {
+  .sales-navigation__chip:hover {
+  color: var(--color-bg);
+  background-color: var(--color-accent-hover);
+}
+}
+.sales-navigation__chip:active {
+  color: var(--color-bg);
+  background-color: var(--color-accent-active);
+}
+
+/* ----- Каталог: заданная ширина карточек и заполнение свободных ячеек ----- */
+.offers__inner {
+  display: grid;
+  gap: var(--grid-gap);
+}
+.offers__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+.offers__item {
+  display: flex;
+  min-inline-size: 0;
+}
+.offers__item:has([data-wide="true"]) {
+  grid-column: span 2;
+}
+.offer-card {
+  --offer-action-bg: var(--color-secondary);
+  --offer-action-color: var(--color-bg);
+  --offer-action-hover: var(--color-secondary-hover);
+  --offer-action-active: var(--color-secondary-hover);
+  --offer-muted: var(--color-text);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: calc(var(--u) * 8);
+  background-color: var(--color-secondary-soft);
+}
+
+.offer-card[data-tone="secondary"] {
+  --offer-action-bg: var(--color-bg);
+  --offer-action-color: var(--color-accent);
+  --offer-action-hover: var(--color-secondary-soft);
+  --offer-action-active: var(--color-border);
+  --offer-muted: var(--color-text-muted-inverse);
+
+  color: var(--color-bg);
+  background-color: var(--color-secondary);
+}
+
+
+.offer-card__metric,
+.offer-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 4);
+  min-inline-size: 0;
+}
+
+.offer-card__content {
+  flex: 1;
+}
+
+.offer-card[data-wide="true"] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.offer-card__eyebrow {
+  font-size: var(--font-size-caption);
+  color: var(--offer-muted);
+}
+
+.offer-card__benefit {
+  --font-size-offer-benefit: calc(var(--font-size-h1) * 0.8);
+
+  font-family: var(--font-heading);
+  font-size: var(--font-size-offer-benefit);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-heading);
+}
+
+.offer-card__benefit:where([data-wide="true"] *) {
+  --font-size-offer-benefit: calc(var(--font-size-h1) * 2);
+}
+
+.offer-card__title {
+  font-size: var(--font-size-h3);
+}
+
+.offer-card__description {
+  font-size: var(--font-size-small);
+}
+
+.offer-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--u) * 2);
+}
+
+.offer-card__tags:where([data-wide="false"] *) {
+  display: none;
+}
+
+.offer-card__tag {
+  --corner-sharp: max(0rem, calc(var(--radius-xs-sharp) / 2 - var(--u) / 2));
+  --corner-blunt: max(0rem, calc(var(--radius-xs-blunt) / 2 - var(--u) / 2));
+
+  padding: var(--u) calc(var(--u) * 3);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  font-size: var(--font-size-caption);
+}
+
+.offer-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--u) * 4);
+  margin-block-start: auto;
+  padding-block-start: calc(var(--u) * 4);
+}
+
+.offer-card__book {
+  flex: 1 1 auto;
+}
+
+
+.offer-card__details {
+  flex: 0 0 auto;
+  color: var(--offer-action-color);
+  background-color: var(--offer-action-bg);
+}
+
+.offer-card__details:where(.offer-card.corners--flip *),
+.service-catalog__cta-button:where(.offers__slot:nth-child(even) *) {
+  border-radius: var(--radius-xs-blunt) var(--radius-xs-sharp)
+    var(--radius-xs-blunt) var(--radius-xs-sharp);
+}
+
+/* Растянутая ссылка открывает условия со всей площади карточки. */
+.offer-card__details::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+
+
+@media (hover: hover) {
+  .offer-card:hover {
+    --offer-action-bg: var(--offer-action-hover);
+  }
+
+
+  }
+
+.offer-card:has(.offer-card__details:active) {
+  --offer-action-bg: var(--offer-action-active);
+}
+
+
+.offer-card__details:focus-visible:where([data-tone="secondary"] *),
+.offer-card__book:focus-visible:where([data-tone="secondary"] *) {
+  outline-color: var(--color-bg);
+}
+
+.offers__slot {
+  --catalog-cta-columns: minmax(0, 1fr);
+  --catalog-cta-align: start;
+  display: grid;
+  min-inline-size: 0;
+}
+/* CTA продолжает диагонали карточек по своему месту, включая вставленные ячейки. */
+.service-catalog__cta:where(.offers__slot:nth-child(even) *) {
+  border-radius: var(--corner-blunt) var(--corner-sharp)
+    var(--corner-blunt) var(--corner-sharp);
+}
+
+.offers__empty {
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--u) * 6);
+  padding: calc(var(--u) * 6);
+  background-color: var(--color-secondary-soft);
+}
+.offers__notice {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-muted);
+}
+.offers__fallback {
+  display: grid;
+  gap: var(--grid-gap);
+}
+
+/* ----- Полные условия в готовой модалке ----- */
+.booking-modal[data-promotion-dialog] {
+  inline-size: min(calc(100% - var(--u) * 8), 48rem);
+}
+.offer-card__modal-benefit {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  color: var(--color-accent);
+}
+.offer-card__condition {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  gap: calc(var(--u) * 4);
+  padding-block: calc(var(--u) * 4);
+  border-block-end: 1px solid var(--color-border);
+}
+.offer-card__term {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+.offer-card__definition {
+  margin: 0;
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 1023px) {
+  .offers__list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+}
+@media (max-width: 767px) {
+  .offer-card__benefit:where(.offer-card:not([data-wide="true"]) *) {
+    --font-size-offer-benefit: var(--font-size-h1);
+  }
+
+  .sales-navigation__list {
+  flex-wrap: nowrap;
+  margin-inline: calc(0rem - var(--container-padding));
+  padding-inline: var(--container-padding);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--container-padding);
+  scrollbar-width: none;
+}
+  .sales-navigation__list::-webkit-scrollbar {
+  display: none;
+}
+  .sales-navigation__item {
+  flex: 0 0 auto;
+  min-inline-size: max-content;
+}
+  .sales-navigation__chip {
+  padding: calc(var(--u) * 3) calc(var(--u) * 4);
+  white-space: nowrap;
+}
+}
+@media (max-width: 639px) {
+  .offers__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+  .offers__item:has([data-wide="true"]) {
+    grid-column: span 1;
+  }
+  .offer-card[data-wide="true"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .booking-modal[data-promotion-dialog] {
+  inline-size: 100%;
+}
+  .offer-card__condition {
+  grid-template-columns: minmax(0, 1fr);
+  gap: calc(var(--u) * 2);
+}
+}
+@media (prefers-reduced-motion: reduce) {
+  .sales-navigation__chip {
+  transition: none;
+}
+}
+
+/* ----- Готовая композиция секции записи ----- */
+.booking {
+  --grid-gap: clamp(2rem, 5vw, 5rem);
+}
+
+.booking__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--grid-gap);
+}
+
+.booking__figure {
+  min-inline-size: 0;
+}
+
+.booking__figure[data-height-fixed] {
+  align-self: start;
+  block-size: var(--booking-image-height);
+}
+
+.booking__image {
+  inline-size: 100%;
+  block-size: 0;
+  min-block-size: 100%;
+  object-fit: cover;
+}
+
+.booking__content {
+  align-self: start;
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 6);
+  min-inline-size: 0;
+}
+
+.booking__intro {
+  display: grid;
+  gap: calc(var(--u) * 6);
+}
+
+.booking__title {
+  max-inline-size: 19ch;
+}
+
+.booking__text {
+  font-size: var(--font-size-small);
+}
+
+@media (max-width: 1023px) {
+  .booking__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .booking__figure {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .booking__text {
+    justify-self: stretch;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}

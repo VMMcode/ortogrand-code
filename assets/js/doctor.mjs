@@ -53,6 +53,11 @@ function selectPageDoctor({ onlyIfEmpty = false } = {}) {
     doctor.value = value;
     doctor.dispatchEvent(new Event('change', { bubbles: true }));
   }
+  const firstService = host.dataset.bookingService;
+  if (service && !service.value && [...service.options].some(option => option.value === firstService)) {
+    service.value = firstService;
+    service.dispatchEvent(new Event('change', { bubbles: true }));
+  }
 }
 
 selectPageDoctor();
@@ -65,59 +70,123 @@ window.addEventListener('pageshow', event => {
   if (event.persisted) selectPageDoctor({ onlyIfEmpty: true });
 });
 
+// Бенто сохраняет компактную раскладку при неполном наборе задач.
+const careList = document.querySelector('.doctor-care__list');
+if (careList) {
+  const cards = [...careList.children];
+  const rows = cards.length < 3;
+  careList.dataset.layout = rows ? 'rows' : 'bento';
+  cards.forEach((card, index) => {
+    card.hidden = index >= 5;
+    if (rows) {
+      card.dataset.layout = 'row';
+      card.classList.remove('corners', 'corners--flip');
+    }
+  });
+}
+
+// Научные фильтры показывают только заполненные типы. Без JS виден весь перечень.
+const science = document.getElementById('science');
+if (science) {
+  const rows = [...science.querySelectorAll('[data-science-type]')];
+  const filters = [...science.querySelectorAll('[data-science-filter]')];
+  const more = science.querySelector('[data-science-more]');
+  let current = 'all';
+  let expanded = false;
+  const render = () => {
+    let publication = 0;
+    let number = 0;
+    rows.forEach(row => {
+      const type = row.dataset.scienceType;
+      const matches = current === 'all' || type === current;
+      const exceedsLimit = type === 'publications' && ++publication > 5 && !expanded;
+      row.hidden = !matches || exceedsLimit;
+      if (!row.hidden) {
+        const label = row.querySelector('.catalog-card__number');
+        if (label) label.textContent = String(++number).padStart(2, '0');
+      }
+    });
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scienceFilter === current)));
+    if (more) {
+      more.hidden = expanded || !['all', 'publications'].includes(current) || rows.filter(row => row.dataset.scienceType === 'publications').length <= 5;
+      more.setAttribute('aria-expanded', String(expanded));
+    }
+  };
+  filters.forEach(button => {
+    const type = button.dataset.scienceFilter;
+    if (type !== 'all' && !rows.some(row => row.dataset.scienceType === type)) {
+      button.closest('.doctor-catalog__option').remove();
+      return;
+    }
+    button.addEventListener('click', () => { current = type; render(); });
+  });
+  science.querySelectorAll('.doctor-catalog__filter').forEach((button, index) => button.classList.toggle('corners--flip', index % 2 === 1));
+  const controls = science.querySelector('[data-science-filters]');
+  if (controls) controls.hidden = rows.length === 0;
+  more?.addEventListener('click', () => {
+    expanded = true;
+    render();
+    rows.find(row => row.dataset.scienceType === 'publications')?.querySelector('a')?.focus();
+  });
+  render();
+}
+
+// FAQ публикуется только с тремя заполненными ответами клиники.
+const faq = document.getElementById('questions');
+if (faq) {
+  const entries = [...faq.querySelectorAll('.accordion__item')];
+  const answered = entries.filter(entry => entry.querySelector('.accordion__content')?.textContent.trim());
+  faq.hidden = answered.length < 3;
+  entries.forEach(entry => { entry.hidden = !answered.includes(entry); });
+  answered.forEach((entry, index) => {
+    entry.classList.toggle('corners--flip', index % 2 === 1);
+    const trigger = entry.querySelector('.accordion__trigger');
+    const panel = entry.querySelector('.accordion__panel');
+    trigger.setAttribute('aria-expanded', String(index === 0));
+    panel.hidden = index !== 0;
+    panel.inert = index !== 0;
+    panel.setAttribute('aria-hidden', String(index !== 0));
+  });
+}
+
+// Пустые блоки скрываются целиком; при переносе в CMS эти же условия применяются до вывода HTML.
+const sectionRules = [
+  ['concerns', '.doctor-care__card', 1],
+  ['doctor-services', '.doctor-services__item', 1],
+  ['education', '.treatment-path__step, .doctor-diplomas__item', 1],
+  ['science', '.about-research__patent', 1],
+  ['results', '.cases__story, .cases__compare', 2],
+  ['reviews', '.reviews__card', 1],
+  ['doctors', '.doctor-card', 1],
+];
+for (const [id, selector, minimum] of sectionRules) {
+  const section = document.getElementById(id);
+  if (section && section.querySelectorAll(selector).length < minimum) section.hidden = true;
+}
+const visit = document.getElementById('first-visit');
+if (visit && !visit.querySelector('.doctor-visit__item') && visit.dataset.doctorOrthodontist !== 'true') visit.hidden = true;
+
+const approach = document.getElementById('approach');
+if (approach) {
+  const text = approach.querySelector('.about-founders__quote')?.textContent.trim();
+  approach.hidden = approach.hasAttribute('data-temporarily-hidden') || !text;
+  const body = approach.querySelector('.about-founders__paragraph');
+  if (body) body.hidden = !body.textContent.trim();
+}
+
 // Чип существует только для выведенной секции; менее трёх разделов — без навигации.
 const navigation = document.querySelector('[data-doctor-navigation]');
 if (navigation) {
-  const links = [...navigation.querySelectorAll('.services-navigation__chip')];
-  for (const link of links) {
+  for (const link of navigation.querySelectorAll('.services-navigation__chip')) {
     const section = document.getElementById(link.hash.slice(1));
     if (!section?.matches('[data-doctor-section]') || section.hidden) {
       link.closest('.services-navigation__item').remove();
-    }
+    } else link.closest('.services-navigation__item').hidden = false;
   }
-  const visible = [...navigation.querySelectorAll('.services-navigation__chip')];
-  visible.forEach((link, index) => link.classList.toggle('corners--flip', index % 2 === 1));
-  navigation.hidden = visible.length < 3;
-}
+  const links = [...navigation.querySelectorAll('.services-navigation__chip')];
+  links.forEach((link, index) => link.classList.toggle('corners--flip', index % 2 === 1));
+  navigation.hidden = links.length < 3;
 
-// Один-два отзыва остаются широкими карточками без управления.
-const track = document.querySelector('.reviews__list');
-if (track && track.children.length >= 3) {
-  track.setAttribute('data-reviews-slider', '');
-  for (const card of track.children) card.setAttribute('data-reviews-slide', '');
-  track.classList.add('slider-track');
-  track.tabIndex = 0;
-  const controls = document.createElement('div');
-  controls.className = 'slider-nav';
-  controls.setAttribute('role', 'group');
-  controls.setAttribute('aria-label', 'Управление отзывами');
-  const makeButton = (label, backwards = false) => {
-    const button = document.createElement('button');
-    button.className = 'slider-nav__button' + (backwards ? ' slider-nav__button--prev' : '');
-    button.type = 'button';
-    button.setAttribute('aria-label', label);
-    button.setAttribute('aria-controls', track.id);
-    controls.append(button);
-    return button;
-  };
-  const previous = makeButton('Предыдущие отзывы', true);
-  const next = makeButton('Следующие отзывы');
-  document.querySelector('.reviews__head').append(controls);
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const update = () => {
-    previous.disabled = track.scrollLeft <= 1;
-    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
-  };
-  const move = direction => track.scrollBy({
-    left: direction * track.clientWidth,
-    behavior: reduced.matches ? 'auto' : 'smooth',
-  });
-  previous.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
-  track.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(update).observe(track);
-  update();
 }
 
 // Количество рядов зависит от подписей и ширины, без одиночного последнего чипа.
@@ -257,4 +326,59 @@ if (track && track.children.length >= 3) {
   reduced.addEventListener('change', schedule);
   document.fonts?.ready.then(measure);
   measure();
+})();
+
+// Без сканов нет ни галереи, ни пустого диалога; ссылка работает и без JavaScript.
+(() => {
+  const gallery = document.querySelector('.doctor-diplomas');
+  if (!gallery?.querySelector('[data-diploma-open]')) return;
+  let dialog;
+  let image;
+  let caption;
+  let opener;
+  gallery.addEventListener('click', event => {
+    const link = event.target.closest('[data-diploma-open]');
+    if (!link || !gallery.contains(link) || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (typeof HTMLDialogElement === 'undefined' || !HTMLDialogElement.prototype.showModal) return;
+    const preview = link.querySelector('img');
+    const label = link.querySelector('.doctor-diplomas__caption')?.textContent.trim();
+    if (!preview || !label) return;
+    event.preventDefault();
+    opener = link;
+    if (!dialog) {
+      dialog = document.createElement('dialog');
+      dialog.className = 'doctor-diplomas__dialog corners corners--sm';
+      dialog.setAttribute('aria-label', 'Просмотр диплома');
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'button button--primary doctor-diplomas__dialog-close';
+      close.textContent = 'Закрыть';
+      close.autofocus = true;
+      close.addEventListener('click', () => dialog.close());
+      image = document.createElement('img');
+      image.className = 'doctor-diplomas__dialog-image';
+      caption = document.createElement('p');
+      caption.className = 'doctor-diplomas__dialog-caption';
+      dialog.append(close, image, caption);
+      document.body.append(dialog);
+      dialog.addEventListener('click', click => {
+        if (click.target !== dialog) return;
+        const box = dialog.getBoundingClientRect();
+        if (click.clientX < box.left || click.clientX > box.right || click.clientY < box.top || click.clientY > box.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        if (opener?.isConnected) opener.focus({ preventScroll: true });
+      });
+    }
+    image.src = link.href;
+    image.alt = label;
+    image.width = preview.naturalWidth || preview.width;
+    image.height = preview.naturalHeight || preview.height;
+    image.onload = () => {
+      image.width = image.naturalWidth;
+      image.height = image.naturalHeight;
+    };
+    caption.textContent = label;
+    dialog.showModal();
+  });
 })();

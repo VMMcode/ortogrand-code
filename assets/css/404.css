@@ -1,0 +1,90 @@
+/* ========== Страница 404 ========== */
+
+.error-page {
+  height: calc(100svh - var(--error-header-space, var(--header-height)));
+  padding-block: clamp(1rem, 2vw, 2rem);
+}
+
+.error-page__inner {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) repeat(4, auto);
+  justify-items: center;
+  align-items: center;
+  height: 100%;
+  gap: calc(var(--u) * 3);
+  text-align: center;
+}
+
+.error-page__image {
+  width: min(100%, 52rem);
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+
+.error-page__label {
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-secondary);
+  text-transform: uppercase;
+}
+
+.error-page__title {
+  max-width: 68rem;
+  font-size: calc(var(--font-size-h3) * 1.5);
+}
+
+.error-page__copy {
+  display: grid;
+  gap: calc(var(--u) * 2);
+  max-width: 56rem;
+  font-size: var(--font-size-body);
+}
+
+.error-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(var(--u) * 4);
+  padding-block-start: calc(var(--u) * 3);
+}
+
+.error-page__booking {
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-xs-blunt) var(--radius-xs-sharp)
+    var(--radius-xs-blunt) var(--radius-xs-sharp);
+}
+
+.error-page__booking:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .error-page {
+    height: auto;
+    padding-block: calc(var(--u) * 8) calc(var(--u) * 12);
+  }
+
+  .error-page__inner {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    gap: calc(var(--u) * 4);
+  }
+
+  .error-page__image {
+    width: 100%;
+    height: auto;
+  }
+
+  .error-page__actions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .error-page__home,
+  .error-page__booking {
+    width: 100%;
+  }
+}

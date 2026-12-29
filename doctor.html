@@ -265,94 +265,296 @@
       <nav class="breadcrumbs" aria-label="Хлебные крошки">
         <div class="container">
           <ol class="breadcrumbs__list corners corners--xs corners--flip" role="list">
-            <li class="breadcrumbs__item"><a class="breadcrumbs__pill" href="./index.html">Главная</a></li>
-            <li class="breadcrumbs__item"><a class="breadcrumbs__pill" href="./doctors.html">Врачи</a></li>
-            <li class="breadcrumbs__item"><span class="breadcrumbs__pill" aria-current="page">Анастасия Саунина</span></li>
-          </ol>
+                <li class="breadcrumbs__item"><a class="breadcrumbs__pill" href="./index.html">Главная</a></li>
+                <li class="breadcrumbs__item"><a class="breadcrumbs__pill" href="./doctors.html">Врачи</a></li>
+                <li class="breadcrumbs__item"><span class="breadcrumbs__pill" aria-current="page">Анастасия Саунина</span></li>
+              </ol>
         </div>
       </nav>
       <section class="hero section" aria-labelledby="doctor-title">
         <div class="container hero__inner">
-          <div class="hero__layout">
-            <div class="hero__copy reveal">
-              <h1 class="hero__title" id="doctor-title">Саунина Анастасия Андреевна</h1>
-              <p class="hero__role">Главный врач, стоматолог-ортодонт</p>
-              <ul class="hero__facts" role="list" aria-label="Квалификация и опыт">
-                <li class="hero__fact">Кандидат медицинских наук</li>
-                <li class="hero__fact">Стаж — 10 лет</li>
-              </ul>
-              <p class="hero__lead">Помогает детям и взрослым восстановить правильный прикус и обрести уверенность в своей улыбке. Планирует лечение с учётом здоровья всей зубочелюстной системы.</p>
-              <button class="button button--primary hero__cta" type="button" data-booking-open data-doctor="saunina">Записаться к Анастасии Андреевне</button>
-            </div>
-            <figure class="hero__portrait corners corners--lg reveal">
-              <img class="hero__image" src="assets/img/saunina.webp" alt="Саунина Анастасия Андреевна" width="1086" height="1448" fetchpriority="high" decoding="async" />
-            </figure>
+          <div class="hero__copy">
+
+            <h1 class="hero__title" id="doctor-title">Анастасия Андреевна <span class="hero__surname accent">Саунина</span></h1>
+            <p class="hero__meta"><span>Стоматолог-ортодонт</span><span class="hero__experience">Стаж 10 лет</span></p>
+            <p class="hero__lead">Лечит нарушения прикуса у детей и взрослых с помощью брекетов и элайнеров. Планирует лечение с учётом состояния всей зубочелюстной системы.</p>
+            <ul class="hero__badges" role="list" aria-label="Регалии врача">
+              <li class="hero__badge corners corners--xs">Главный врач</li>
+              <li class="hero__badge corners corners--xs corners--flip">Кандидат медицинских наук</li>
+            </ul>
+            <button class="button button--primary hero__cta" type="button" data-booking-open data-doctor="saunina">Записаться к специалисту</button>
           </div>
+          <figure class="hero__portrait corners corners--lg">
+            <img class="hero__photo" src="assets/img/saunina.webp" alt="Саунина Анастасия Андреевна" width="1086" height="1448" fetchpriority="high" decoding="async">
+          </figure>
         </div>
       </section>
-      <section class="services-navigation" aria-labelledby="doctor-navigation-title" data-doctor-navigation>
-        <div class="container services-navigation__inner reveal">
-          <h2 class="services-navigation__title" id="doctor-navigation-title">На этой странице</h2>
+      <section class="services-navigation section" aria-labelledby="doctor-navigation-title" data-doctor-navigation>
+        <div class="container services-navigation__inner">
+          <h2 class="services-navigation__title" id="doctor-navigation-title">Чем поможет специалист</h2>
           <nav class="services-navigation__nav" aria-label="Разделы профиля врача">
             <ul class="services-navigation__list" role="list">
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs" href="#concerns">С чем обратиться</a></li>
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs corners--flip" href="#approach">Подход к лечению</a></li>
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs" href="#education">Образование</a></li>
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs corners--flip" href="#science">Наука и достижения</a></li>
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs" href="#results">Случай из практики</a></li>
-              <li class="services-navigation__item"><a class="services-navigation__chip corners corners--xs corners--flip" href="#reviews">Отзывы</a></li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs" href="#concerns">С чем обратиться</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs corners--flip" href="#doctor-services">Услуги врача</a>
+              </li>
+              <li class="services-navigation__item" hidden>
+                <a class="services-navigation__chip corners corners--xs" href="#approach">Подход</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs" href="#first-visit">Первый приём</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs corners--flip" href="#education">Образование</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs" href="#science">Наука и достижения</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs corners--flip" href="#results">Случай из практики</a>
+              </li>
+              <li class="services-navigation__item">
+                <a class="services-navigation__chip corners corners--xs" href="#reviews">Отзывы</a>
+              </li>
+              <li class="services-navigation__item" hidden><a class="services-navigation__chip corners corners--xs corners--flip" href="#questions">Вопросы</a></li>
             </ul>
           </nav>
         </div>
       </section>
-      <section class="advantages section" id="concerns" aria-labelledby="concerns-title" data-doctor-section>
-        <div class="container advantages__inner">
-          <h2 class="advantages__title reveal" id="concerns-title">С чем <span class="accent">обратиться</span></h2>
-          <ul class="advantages__list" role="list">
-            <li class="advantages__item corners reveal"><h3 class="advantages__item-title">Сложные случаи прикуса</h3><p class="advantages__item-text">Нарушения смыкания зубов и положения челюстей, требующие комплексного плана лечения.</p></li>
-            <li class="advantages__item corners corners--flip reveal"><h3 class="advantages__item-title">Лечение взрослых</h3><p class="advantages__item-text">Исправление прикуса, в том числе при подготовке к протезированию и имплантации.</p></li>
-            <li class="advantages__item corners reveal"><h3 class="advantages__item-title">Дети и подростки</h3><p class="advantages__item-text">Оценка развития прикуса и выбор подходящего времени для начала лечения.</p></li>
-            <li class="advantages__item corners corners--flip reveal"><h3 class="advantages__item-title">Лечение без удаления зубов</h3><p class="advantages__item-text">Рассмотрение возможности сохранить зубы при наличии клинических показаний.</p></li>
-            <li class="advantages__item advantages__item--accent corners reveal"><h3 class="advantages__item-title">Брекеты и элайнеры</h3><p class="advantages__item-text">Выбор ортодонтической системы с учётом задачи лечения и образа жизни пациента.</p></li>
-          </ul>
-          <ul class="advantages__services reveal" role="list" aria-label="Услуги врача">
-            <li><a class="doctor-link" href="./service.html">Брекеты</a></li>
-            <li><a class="doctor-link" href="./elaynery.html">Элайнеры</a></li>
-            <li><a class="doctor-link" href="./detskaya-ortodontiya.html">Детская ортодонтия</a></li>
+      <section class="doctor-care section" id="concerns" aria-labelledby="concerns-title" data-doctor-section>
+        <div class="container doctor-care__inner reveal">
+          <h2 id="concerns-title">С чем <span class="accent">обратиться</span></h2>
+          <ul class="doctor-care__list" role="list">
+            <li class="doctor-care__card doctor-care__card--accent corners">
+              <span class="doctor-care__number" aria-hidden="true">01</span>
+              <h3>Сложные случаи прикуса</h3>
+              <p>Нарушения смыкания зубов и положения челюстей, требующие комплексного плана лечения.</p>
+            </li>
+            <li class="doctor-care__card corners corners--flip">
+              <span class="doctor-care__number" aria-hidden="true">02</span>
+              <h3>Лечение взрослых</h3>
+              <p>Исправление прикуса, в том числе при подготовке к протезированию и имплантации.</p>
+            </li>
+            <li class="doctor-care__card corners">
+              <span class="doctor-care__number" aria-hidden="true">03</span>
+              <h3>Дети и подростки</h3>
+              <p>Оценка развития прикуса и выбор подходящего времени для начала лечения.</p>
+            </li>
+            <li class="doctor-care__card corners corners--flip">
+              <span class="doctor-care__number" aria-hidden="true">04</span>
+              <h3>Лечение без удаления зубов</h3>
+              <p>Рассмотрение возможности сохранить зубы при наличии клинических показаний.</p>
+            </li>
+            <li class="doctor-care__card corners">
+              <span class="doctor-care__number" aria-hidden="true">05</span>
+              <h3>Брекеты и элайнеры</h3>
+              <p>Выбор ортодонтической системы с учётом задачи лечения и образа жизни пациента.</p>
+            </li>
           </ul>
         </div>
       </section>
-      <section class="about-founders section" id="approach" aria-labelledby="approach-title" data-doctor-section>
-        <div class="container about-founders__inner reveal">
-          <h2 id="approach-title">Подход <span class="accent">к лечению</span></h2>
-          <figure class="about-founders__message corners">
-            <blockquote class="about-founders__quote"><p>«В ортодонтии меня вдохновляет возможность менять качество жизни людей: результат влияет не только на здоровье зубов, но и на уверенность в себе. Для меня важны точность, долгосрочное планирование и радость пациента от своей улыбки».</p></blockquote>
-            <figcaption class="about-founders__author">Анастасия Андреевна Саунина</figcaption>
+      <section class="doctor-services section" id="doctor-services" aria-labelledby="doctor-services-title" data-doctor-section>
+        <div class="container doctor-services__inner">
+          <h2 class="reveal" id="doctor-services-title">Услуги <span class="accent">врача</span>
+          </h2>
+          <ul class="doctor-services__list" role="list">
+            <li class="doctor-services__item reveal">
+              <a class="catalog-card" href="./service.html" aria-labelledby="doctor-braces-title">
+                <span class="catalog-card__number" aria-hidden="true">01</span>
+                <div class="catalog-card__copy">
+                  <h3 class="catalog-card__title" id="doctor-braces-title">
+                        Брекеты
+                      </h3>
+                  <p class="catalog-card__description">
+                        Исправляем прикус с помощью индивидуально
+                        подобранной брекет-системы.
+                      </p>
+                </div>
+                <div class="catalog-card__footer">
+                  <p class="catalog-card__price">от 45 000 ₽ за челюсть</p>
+                  <span class="catalog-card__arrow" aria-hidden="true"></span>
+                </div>
+              </a>
+            </li>
+            <li class="doctor-services__item reveal">
+              <a class="catalog-card" href="./elaynery.html" aria-labelledby="doctor-aligners-title">
+                <span class="catalog-card__number" aria-hidden="true">02</span>
+                <div class="catalog-card__copy">
+                  <h3 class="catalog-card__title" id="doctor-aligners-title">
+                        Элайнеры
+                      </h3>
+                  <p class="catalog-card__description">
+                        Исправляем положение зубов прозрачными съёмными каппами.
+                      </p>
+                </div>
+                <div class="catalog-card__footer">
+                  <p class="catalog-card__price">от 289 000 ₽</p>
+                  <span class="catalog-card__arrow" aria-hidden="true"></span>
+                </div>
+              </a>
+            </li>
+            <li class="doctor-services__item reveal">
+              <a class="catalog-card" href="./detskaya-ortodontiya.html" aria-labelledby="doctor-children-title">
+                <span class="catalog-card__number" aria-hidden="true">03</span>
+                <div class="catalog-card__copy">
+                  <h3 class="catalog-card__title" id="doctor-children-title">
+                        Детская ортодонтия
+                      </h3>
+                  <p class="catalog-card__description">
+                        Наблюдаем за развитием прикуса и подбираем
+                        лечение ребёнку.
+                      </p>
+                </div>
+                <div class="catalog-card__footer">
+                  <p class="catalog-card__price">от 18 000 ₽</p>
+                  <span class="catalog-card__arrow" aria-hidden="true"></span>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="about-founders section" id="approach" aria-labelledby="approach-title" data-doctor-section data-temporarily-hidden hidden>
+        <div class="container about-founders__inner">
+          <figure class="about-founders__message">
+            <h2 class="about-founders__title" id="approach-title">Подход <span class="about-founders__title-accent accent">врача</span></h2>
+            <blockquote class="about-founders__quote">
+              <p class="about-founders__opening">«С самого начала профессионального пути привлекала медицина как возможность реально менять качество жизни людей.»</p>
+              <p class="about-founders__paragraph">В ортодонтии особенно вдохновляет то, что результат лечения влияет не только на здоровье зубов, но и на уверенность человека в себе, его комфорт и качество жизни на долгие годы. Важно видеть, как пациенты проходят путь от сомнений и стеснения своей улыбки до искренней радости от результата. Именно сочетание науки, точности, долгосрочного планирования и возможности помогать людям стало главной причиной выбора профессии врача-ортодонта.</p>
+            </blockquote>
+            <figcaption class="about-founders__author">
+              <span class="about-founders__portrait"><img class="about-founders__avatar" src="assets/img/saunina.webp" width="1086" height="1448" alt="" loading="lazy" decoding="async"></span>
+              <span class="about-founders__person"><span class="about-founders__name">Анастасия Саунина</span><span>Главный врач, стоматолог-ортодонт</span></span>
+            </figcaption>
           </figure>
+        </div>
+      </section>
+      <section class="doctor-visit section" id="first-visit" aria-labelledby="first-visit-title" data-doctor-orthodontist="true" data-doctor-section>
+        <div class="container doctor-visit__inner reveal">
+          <div class="doctor-visit__intro">
+            <h2 id="first-visit-title">Первый <span class="accent">приём</span>
+            </h2>
+            <h3>Что подготовить</h3>
+            <ol class="doctor-visit__list" role="list" aria-label="Подготовка к приёму">
+              <li class="doctor-visit__item">
+                <span class="doctor-visit__number" aria-hidden="true">01</span>
+                <p>Запишите, что вас беспокоит и какого результата вы ожидаете от лечения. Подготовьте вопросы, которые хотите задать ортодонту.</p>
+              </li>
+              <li class="doctor-visit__item">
+                <span class="doctor-visit__number" aria-hidden="true">02</span>
+                <p>Если у вас есть снимки, заключения и планы предыдущего лечения, возьмите их с собой.</p>
+              </li>
+              <li class="doctor-visit__item">
+                <span class="doctor-visit__number" aria-hidden="true">03</span>
+                <p>Подготовьте сведения о стоматологическом лечении, которое уже проходили, чтобы рассказать о нём врачу.</p>
+              </li>
+            </ol>
+            <a class="button button--primary doctor-visit__button" href="./index.html#prices">Посмотреть прайс</a>
+          </div>
+          <div class="doctor-visit__note corners corners--sm">
+            <h3>Диагностика перед лечением</h3>
+            <dl class="doctor-visit__details">
+              <dt>Комплексная ортодонтическая диагностика</dt>
+              <dd class="doctor-visit__price">10 000 ₽</dd>
+            </dl>
+            <p>Стоимость консультации и состав диагностики уточните при записи.</p>
+            <div class="doctor-visit__phone">
+              <p class="doctor-visit__phone-label">Позвоните в клинику</p>
+              <a class="doctor-visit__phone-link" href="tel:+79312452155">+7 (931) 245-21-55</a>
+            </div>
+          </div>
         </div>
       </section>
       <section class="treatment-path section" id="education" aria-labelledby="education-title" data-doctor-section>
         <div class="container treatment-path__inner">
-          <div class="treatment-path__aside reveal"><h2 id="education-title">Образование <span class="accent">и квалификация</span></h2></div>
+          <div class="treatment-path__aside">
+            <div class="treatment-path__intro">
+              <h2 id="education-title">Образование <span class="accent">и квалификация</span></h2>
+              <p class="treatment-path__lead">Высшее образование, ординатура и аспирантура.</p>
+            </div>
+          </div>
           <div class="treatment-path__timeline reveal" data-treatment-path>
-            <span class="treatment-path__rail" aria-hidden="true"><span class="treatment-path__fill"></span></span>
+            <span class="treatment-path__rail" aria-hidden="true">
+              <span class="treatment-path__fill"></span>
+            </span>
             <ol class="treatment-path__list" role="list">
-              <li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">01</span><div class="treatment-path__copy"><h3>ПСПбГМУ им. И. П. Павлова</h3><p class="treatment-path__description">Высшее образование по специальности «Стоматология».</p></div></li>
-              <li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">02</span><div class="treatment-path__copy"><h3>СЗГМУ им. И. И. Мечникова</h3><p class="treatment-path__description">Ординатура по специальности «Ортодонтия».</p></div></li>
-              <li class="treatment-path__step"><span class="treatment-path__number" aria-hidden="true">03</span><div class="treatment-path__copy"><h3>Санкт-Петербургский государственный университет</h3><p class="treatment-path__description">Аспирантура с красным дипломом. Кандидатская диссертация «Клиническое обоснование способа оценки состояния дыхательных путей у ортодонтических пациентов».</p></div></li>
+              <li class="treatment-path__step">
+                <span class="treatment-path__number" aria-hidden="true">01</span>
+                <div class="treatment-path__copy">
+                  <h3>ПСПбГМУ им. И. П. Павлова</h3>
+                  <p class="treatment-path__description">Высшее образование по специальности «Стоматология».</p>
+                </div>
+              </li>
+              <li class="treatment-path__step">
+                <span class="treatment-path__number" aria-hidden="true">02</span>
+                <div class="treatment-path__copy">
+                  <h3>СЗГМУ им. И. И. Мечникова</h3>
+                  <p class="treatment-path__description">Ординатура по специальности «Ортодонтия».</p>
+                </div>
+              </li>
+              <li class="treatment-path__step">
+                <span class="treatment-path__number treatment-path__number--last" aria-hidden="true"><span class="treatment-path__check"></span></span><span class="visually-hidden">Этап 3.</span>
+                <div class="treatment-path__copy">
+                  <h3>Санкт-Петербургский государственный университет</h3>
+                  <p class="treatment-path__description">Аспирантура с красным дипломом.</p>
+                  <p class="treatment-path__description">Кандидатская диссертация «Клиническое обоснование способа оценки состояния дыхательных путей у ортодонтических пациентов».</p>
+                </div>
+              </li>
             </ol>
           </div>
         </div>
       </section>
       <section class="about-research section" id="science" aria-labelledby="science-title" data-doctor-section>
-        <div class="container about-research__inner">
-          <h2 class="about-research__title reveal" id="science-title">Наука <span class="accent">и достижения</span></h2>
-          <ul class="about-research__patents" role="list">
-            <li class="about-research__patent corners reveal"><p class="about-research__patent-label">Преподавание</p><h3 class="about-research__patent-title">Кафедра стоматологии СПбГУ</h3><p class="about-research__patent-info">Преподаватель кафедры: передаёт клинический опыт будущим врачам.</p></li>
-            <li class="about-research__patent corners corners--flip reveal"><p class="about-research__patent-label">Патент</p><h3 class="about-research__patent-title">Оценка дыхательных путей</h3><p class="about-research__patent-info">Способ оценки состояния дыхательных путей у ортодонтических пациентов.</p></li>
-            <li class="about-research__patent corners reveal"><p class="about-research__patent-label">Публикации</p><h3 class="about-research__patent-title">Более 30 научных статей</h3><p class="about-research__patent-info">Автор научных публикаций и пособий для врачей.</p></li>
-            <li class="about-research__patent corners corners--flip reveal"><p class="about-research__patent-label">Конференции</p><h3 class="about-research__patent-title">Обмен профессиональным опытом</h3><p class="about-research__patent-info">Участие в российских и международных научных конференциях.</p></li>
-          </ul>
+        <div class="container about-research__inner reveal">
+          <div class="about-research__head">
+            <h2 id="science-title">Наука <span class="accent">и достижения</span></h2>
+          </div>
+          <div data-science-filters role="group" aria-label="Виды научной работы" hidden>
+            <ul class="doctor-catalog__options" role="list">
+              <li class="doctor-catalog__option"><button class="doctor-catalog__filter corners corners--xs" type="button" data-science-filter="all" aria-pressed="true">Все</button></li>
+              <li class="doctor-catalog__option"><button class="doctor-catalog__filter corners corners--xs corners--flip" type="button" data-science-filter="patents" aria-pressed="false">Патенты</button></li>
+              <li class="doctor-catalog__option"><button class="doctor-catalog__filter corners corners--xs" type="button" data-science-filter="dissertation" aria-pressed="false">Диссертация</button></li>
+              <li class="doctor-catalog__option"><button class="doctor-catalog__filter corners corners--xs corners--flip" type="button" data-science-filter="teaching" aria-pressed="false">Преподавание</button></li>
+            </ul>
+          </div>
+          <ol class="about-research__patents" role="list">
+            <li class="about-research__patent" data-science-type="patents">
+              <a class="catalog-card catalog-card--research corners" href="./about.html#research">
+                <span class="catalog-card__number" aria-hidden="true">01</span>
+                <div class="catalog-card__copy">
+                  <span class="catalog-card__type corners corners--xs">Патент</span>
+                  <h3 class="catalog-card__title">Оценка состояния дыхательных путей у ортодонтических пациентов</h3>
+                  <p class="catalog-card__description">Разработка способа оценки дыхательных путей.</p>
+                </div>
+                <span class="catalog-card__arrow catalog-card__arrow--research" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li class="about-research__patent" data-science-type="dissertation">
+              <div class="catalog-card catalog-card--research corners corners--flip">
+                <span class="catalog-card__number" aria-hidden="true">02</span>
+                <div class="catalog-card__copy">
+                  <span class="catalog-card__type corners corners--xs corners--flip">Диссертация</span>
+                  <h3 class="catalog-card__title">Клиническое обоснование способа оценки состояния дыхательных путей у ортодонтических пациентов</h3>
+                  <p class="catalog-card__description">Санкт-Петербургский государственный университет · 2023</p>
+                </div>
+
+              </div>
+            </li>
+            <li class="about-research__patent" data-science-type="teaching">
+              <div class="catalog-card catalog-card--research corners">
+                <span class="catalog-card__number" aria-hidden="true">03</span>
+                <div class="catalog-card__copy">
+                  <span class="catalog-card__type corners corners--xs">Преподавание</span>
+                  <h3 class="catalog-card__title">Доцент кафедры стоматологии</h3>
+                  <p class="catalog-card__description">Санкт-Петербургский государственный университет</p>
+                </div>
+
+              </div>
+            </li>
+          </ol>
+          <button class="button button--primary" type="button" data-science-more hidden>Все публикации</button>
         </div>
       </section>
       <section class="cases section" id="results" aria-labelledby="cases-title" data-doctor-section>
@@ -361,38 +563,29 @@
             <h2 class="cases__title" id="cases-title">
               Случай <span class="accent">из практики</span>
             </h2>
-            <div class="cases__story"><p><span class="cases__meta-label">Задача</span> — создать место для клыков.</p><p><span class="cases__meta-label">Что сделали</span> — выровняли зубные ряды самолигирующими металлическими брекетами и восстановили правильные контакты зубов.</p></div>
+            <div class="cases__story">
+              <p>
+                <span class="cases__meta-label">Задача</span> — создать место для клыков.</p>
+              <p>
+                <span class="cases__meta-label">Что сделали</span> — выровняли зубные ряды самолигирующими металлическими брекетами и восстановили правильные контакты зубов.</p>
+            </div>
             <dl class="cases__meta">
               <div class="cases__meta-item">
                 <dt class="cases__meta-label">Срок</dt>
                 <dd class="cases__meta-value">18 месяцев</dd>
               </div>
-              <div class="cases__meta-item">
-                <dt class="cases__meta-label">Врач</dt>
-                <dd class="cases__meta-value"><a class="cases__doctor" href="#doctor-title">Саунина Анастасия Андреевна</a></dd>
-              </div>
             </dl>
-            <a class="cases__cta cases__doctor"
-              href="./cases-maksim.html">Читать историю Максима</a>
+            <a class="cases__cta button button--primary" href="./cases-maksim.html">Читать историю Максима</a>
           </div>
-          <div class="cases__compare corners reveal" data-compare
-            role="group" aria-label="Результат лечения Максима: до и после">
-            <img class="cases__image cases__image--after"
-              src="assets/img/cases-maksim-after.webp"
-              alt="Зубы Максима после лечения брекетами: ровные зубные ряды"
-              width="1568" height="1003" loading="lazy" decoding="async" draggable="false" />
-            <img class="cases__image cases__image--before"
-              src="assets/img/cases-maksim-before.webp"
-              alt="Зубы Максима до лечения: клыкам не хватает места в зубном ряду"
-              width="1568" height="1003" loading="lazy" decoding="async" draggable="false" />
+          <div class="cases__compare corners reveal" data-compare role="group" aria-label="Результат лечения Максима: до и после">
+            <img class="cases__image cases__image--after" src="assets/img/cases-maksim-after.webp" alt="Зубы Максима после лечения брекетами: ровные зубные ряды" width="1568" height="1003" loading="lazy" decoding="async" draggable="false">
+            <img class="cases__image cases__image--before" src="assets/img/cases-maksim-before.webp" alt="Зубы Максима до лечения: клыкам не хватает места в зубном ряду" width="1568" height="1003" loading="lazy" decoding="async" draggable="false">
             <span class="cases__label cases__label--before" aria-hidden="true">До</span>
             <span class="cases__label cases__label--after" aria-hidden="true">После</span>
             <span class="cases__handle" aria-hidden="true">
               <span class="cases__knob"></span>
             </span>
-            <input class="cases__range" type="range" min="0" max="100" value="50"
-              aria-label="Сравнить фото Максима до и после лечения"
-              aria-describedby="cases-compare-help" data-compare-range hidden />
+            <input class="cases__range" type="range" min="0" max="100" value="50" aria-label="Сравнить фото Максима до и после лечения" aria-describedby="cases-compare-help" data-compare-range hidden>
           </div>
           <p class="visually-hidden" id="cases-compare-help">
             Слева — фото до лечения, справа — после. Перемещайте разделитель
@@ -402,15 +595,18 @@
       </section>
       <section class="reviews section" id="reviews" aria-labelledby="reviews-title" data-doctor-section>
         <div class="container reviews__inner">
-          <div class="reviews__head reveal"><h2 id="reviews-title">Отзывы <span class="accent">о специалисте</span></h2></div>
-          <!-- Отзыв о Сауниной из проверенного блока главной; остальные отзывы относятся к клинике или другим врачам. -->
+          <div class="reviews__head reveal">
+            <h2 class="reviews__title" id="reviews-title">Отзывы <span class="accent">о специалисте</span>
+            </h2>
+            <a class="button button--primary" href="https://yandex.ru/maps/org/ortogrand/158152039296/reviews/">Оставить отзыв</a>
+          </div>
+          <!-- Персональный отзыв с главной и два отзыва по скриншотам Марьяны. -->
           <ul class="reviews__list reveal" role="list" id="doctor-reviews-track" aria-label="Отзывы пациентов о Сауниной">
             <li class="reviews__card corners">
               <div class="reviews__card-head">
                 <div class="reviews__author">
                   <p class="reviews__name">Яков Краснов</p>
                   <time class="reviews__date" datetime="2026-10-01">1 октября 2026</time>
-                  <a class="reviews__platform" href="https://yandex.ru/maps/org/ortogrand/158152039296/reviews/">Яндекс Карты</a>
                 </div>
                 <span class="reviews__score">
                   <span class="visually-hidden">Оценка: 5 из 5.</span>
@@ -420,16 +616,106 @@
               <blockquote class="reviews__text">
                 <p>Начал лечение на элайнерах в «Ортогранд». На консультации Саунина Анастасия Андреевна подробно ответила на мои вопросы. Пока всё нравится, рад своему выбору.</p>
               </blockquote>
+              <a class="reviews__source" href="https://yandex.ru/maps/org/ortogrand/158152039296/reviews/">
+                <span class="reviews__action"><span class="reviews__more">Отзывы на Яндексе</span><span class="reviews__arrow" aria-hidden="true"></span></span>
+              </a>
+            </li>
+            <li class="reviews__card corners corners--flip">
+              <div class="reviews__card-head">
+                <div class="reviews__author">
+                  <p class="reviews__name">Диана Гулиева</p>
+                  <time class="reviews__date" datetime="2026-04-19">19 апреля 2026</time>
+                </div>
+                <span class="reviews__score"><span class="visually-hidden">Оценка: 5 из 5.</span><span class="reviews__stars" aria-hidden="true"></span></span>
+              </div>
+              <blockquote class="reviews__text">
+                <p>На данный момент нахожусь на ортодонтическом лечении в клинике ортогранд, почти заканчиваю. Прекрасные врачи, Анастасия Андреевна профессионал своего дела, любит доводить все до идеала, что для профессии врача очень важно! Также хочется отметить шикарную работу терапевтов, а также ассистентов! Все очень заботливые и дружелюбные. Уже всем друзьям порекомендовала!</p>
+              </blockquote>
+              <a class="reviews__source" href="https://2gis.ru/reviews/70000001069181545/review/237095232">
+                <span class="reviews__action"><span class="reviews__more">Отзыв на 2ГИС</span><span class="reviews__arrow" aria-hidden="true"></span></span>
+              </a>
+            </li>
+            <li class="reviews__card corners">
+              <div class="reviews__card-head">
+                <div class="reviews__author">
+                  <p class="reviews__name">Пациент клиники</p>
+                  <p class="reviews__date">18 декабря</p>
+                </div>
+                <span class="reviews__score"><span class="visually-hidden">Оценка: 5 из 5.</span><span class="reviews__stars" aria-hidden="true"></span></span>
+              </div>
+              <blockquote class="reviews__text">
+                <p>Обращалась сюда ранее за ортодонтическим лечением к Анастасии Андреевне, впечатления остались только положительные после ее работы, однозначно рекомендую ее как врача. Также хочется отметить работу команды «Ортогранд», спустя год я потеряла каппу на верхнюю челюсть, обратилась снова к ним за печатью новой, в процессе возникли неполадки, но благодаря высокому сервису и клиентоориентированности все проблемы были улажены, и мне в итоге даже привезли мою новую каппу домой.</p>
+              </blockquote>
+              <a class="reviews__source" href="https://prodoctorov.ru/spb/lpu/94451-ortogrand/otzivi/">
+                <span class="reviews__action"><span class="reviews__more">Отзывы на ПроДокторов</span><span class="reviews__arrow" aria-hidden="true"></span></span>
+              </a>
             </li>
           </ul>
-          <div class="reviews__actions"><a class="button button--primary" href="https://yandex.ru/maps/org/ortogrand/158152039296/reviews/">Оставить отзыв</a></div>
+
         </div>
       </section>
-      <section class="doctors section" aria-labelledby="colleagues-title">
-        <div class="container doctors__inner reveal">
-          <div class="doctors__head"><h2 id="colleagues-title">Другие <span class="accent">врачи</span></h2><a class="doctor-link" href="./doctors.html">Все врачи</a></div>
-          <ul class="doctors__list" role="list">
-<li class="doctor-card corners">
+      <section class="doctor-faq section" id="questions" aria-labelledby="questions-title" data-doctor-section hidden>
+        <div class="container doctor-faq__inner">
+          <div class="doctor-faq__intro">
+            <h2 id="questions-title">Вопросы <span class="accent">о приёме</span></h2>
+            <p>Ответы на вопросы об ортодонтическом лечении и диагностике.</p>
+          </div>
+          <div class="accordion accordion--faq" data-accordion data-accordion-collapsible>
+            <div class="accordion__item corners corners--sm" hidden>
+              <h3 class="accordion__heading"><button class="accordion__trigger" type="button" id="doctor-q-1" aria-expanded="true" aria-controls="doctor-a-1">С какого возраста можно начинать ортодонтическое лечение?<span class="accordion__icon" aria-hidden="true"></span></button></h3>
+              <div class="accordion__panel" id="doctor-a-1" role="region" aria-labelledby="doctor-q-1"><div class="accordion__content"></div></div>
+            </div>
+            <div class="accordion__item corners corners--sm corners--flip" hidden>
+              <h3 class="accordion__heading"><button class="accordion__trigger" type="button" id="doctor-q-2" aria-expanded="false" aria-controls="doctor-a-2">Можно ли лечить прикус без удаления зубов?<span class="accordion__icon" aria-hidden="true"></span></button></h3>
+              <div class="accordion__panel" id="doctor-a-2" role="region" aria-labelledby="doctor-q-2"><div class="accordion__content"></div></div>
+            </div>
+            <div class="accordion__item corners corners--sm" hidden>
+              <h3 class="accordion__heading"><button class="accordion__trigger" type="button" id="doctor-q-3" aria-expanded="false" aria-controls="doctor-a-3">Чем брекеты отличаются от элайнеров?<span class="accordion__icon" aria-hidden="true"></span></button></h3>
+              <div class="accordion__panel" id="doctor-a-3" role="region" aria-labelledby="doctor-q-3"><div class="accordion__content"></div></div>
+            </div>
+            <div class="accordion__item corners corners--sm corners--flip" hidden>
+              <h3 class="accordion__heading"><button class="accordion__trigger" type="button" id="doctor-q-4" aria-expanded="false" aria-controls="doctor-a-4">Как долго длится лечение?<span class="accordion__icon" aria-hidden="true"></span></button></h3>
+              <div class="accordion__panel" id="doctor-a-4" role="region" aria-labelledby="doctor-q-4"><div class="accordion__content"></div></div>
+            </div>
+            <div class="accordion__item corners corners--sm" hidden>
+              <h3 class="accordion__heading"><button class="accordion__trigger" type="button" id="doctor-q-5" aria-expanded="false" aria-controls="doctor-a-5">Как записаться на диагностику?<span class="accordion__icon" aria-hidden="true"></span></button></h3>
+              <div class="accordion__panel" id="doctor-a-5" role="region" aria-labelledby="doctor-q-5"><div class="accordion__content"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="doctors section" id="doctors" aria-labelledby="doctors-title">
+        <div class="container doctors__inner">
+          <div class="doctors__head reveal">
+            <h2 class="doctors__title" id="doctors-title">Специалисты <span class="accent">клиники</span></h2>
+            <div class="doctors__nav">
+              <div class="slider-nav" data-slider-nav="doctors" hidden>
+                <button
+                  class="slider-nav__button slider-nav__button--prev"
+                  type="button"
+                  aria-label="Предыдущие врачи"
+                  aria-controls="doctors-track"
+                  data-slider-prev
+                  disabled
+                ></button>
+                <button
+                  class="slider-nav__button"
+                  type="button"
+                  aria-label="Следующие врачи"
+                  aria-controls="doctors-track"
+                  data-slider-next
+                ></button>
+              </div>
+            </div>
+          </div>
+          <ul
+            class="doctors__track slider-track reveal"
+            id="doctors-track"
+            data-slider="doctors"
+            role="list"
+            aria-label="Врачи клиники Ортогранд"
+          >
+            <li class="doctor-card corners">
               <h3 class="doctor-card__name">Валерия Дидигова</h3>
               <p class="doctor-card__role">Стоматолог-ортодонт</p>
               <p class="doctor-card__exp">Стаж 7 лет</p>
@@ -441,7 +727,19 @@
                 Подробнее о враче<span class="visually-hidden">: Дидигова Валерия</span>
               </a>
             </li>
-<li class="doctor-card corners corners--flip">
+            <li class="doctor-card corners corners--flip">
+              <h3 class="doctor-card__name">Елена Кондратьева</h3>
+              <p class="doctor-card__role">Стоматолог-терапевт, эндодонтист</p>
+              <p class="doctor-card__exp">Стаж 10 лет</p>
+              <img class="doctor-card__photo" src="assets/img/kondrateva.webp"
+                alt="Кондратьева Елена" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./kondrateva-elena-aleksandrovna.html">
+                Подробнее о враче<span class="visually-hidden">: Кондратьева Елена</span>
+              </a>
+            </li>
+            <li class="doctor-card corners">
               <h3 class="doctor-card__name">Анатолий Лунёв</h3>
               <p class="doctor-card__role">Стоматолог-хирург, имплантолог</p>
               <p class="doctor-card__exp">Стаж 10 лет</p>
@@ -453,7 +751,67 @@
                 Подробнее о враче<span class="visually-hidden">: Лунёв Анатолий</span>
               </a>
             </li>
-<li class="doctor-card corners">
+            <li class="doctor-card corners corners--flip">
+              <h3 class="doctor-card__name">Наталия Соколович</h3>
+              <p class="doctor-card__role">Стоматолог-ортопед, терапевт</p>
+              <p class="doctor-card__exp">Стаж 10 лет</p>
+              <img class="doctor-card__photo" src="assets/img/sokolovich.webp"
+                alt="Соколович Наталия" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./sokolovich-nataliya-aleksandrovna.html">
+                Подробнее о враче<span class="visually-hidden">: Соколович Наталия</span>
+              </a>
+            </li>
+            <li class="doctor-card corners">
+              <h3 class="doctor-card__name">Екатерина Айзикова</h3>
+              <p class="doctor-card__role">Стоматолог общей практики</p>
+              <p class="doctor-card__exp">Стаж 4 года</p>
+              <img class="doctor-card__photo" src="assets/img/ayzikova.webp"
+                alt="Айзикова Екатерина" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./ayzikova-ekaterina-dmitrievna.html">
+                Подробнее о враче<span class="visually-hidden">: Айзикова Екатерина</span>
+              </a>
+            </li>
+            <li class="doctor-card corners corners--flip">
+              <h3 class="doctor-card__name">Оксана Шалак</h3>
+              <p class="doctor-card__role">Стоматолог-пародонтолог, хирург</p>
+              <p class="doctor-card__exp">Стаж 10 лет</p>
+              <img class="doctor-card__photo" src="assets/img/shalak.webp"
+                alt="Шалак Оксана" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./shalak-oksana-vasilevna.html">
+                Подробнее о враче<span class="visually-hidden">: Шалак Оксана</span>
+              </a>
+            </li>
+            <li class="doctor-card corners">
+              <h3 class="doctor-card__name">Максим Еськов</h3>
+              <p class="doctor-card__role">Стоматолог-гигиенист</p>
+              <p class="doctor-card__exp">Стаж 3 года</p>
+              <img class="doctor-card__photo" src="assets/img/eskov.webp"
+                alt="Еськов Максим" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./eskov-maksim-sergeevich.html">
+                Подробнее о враче<span class="visually-hidden">: Еськов Максим</span>
+              </a>
+            </li>
+            <li class="doctor-card corners corners--flip">
+              <h3 class="doctor-card__name">Александра Мартынова</h3>
+              <p class="doctor-card__role">Стоматолог общей практики</p>
+              <p class="doctor-card__exp">Стаж 10 лет</p>
+              <img class="doctor-card__photo" src="assets/img/martynova.webp"
+                alt="Мартынова Александра" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./martynova-aleksandra-alekseevna.html">
+                Подробнее о враче<span class="visually-hidden">: Мартынова Александра</span>
+              </a>
+            </li>
+            <li class="doctor-card corners">
               <h3 class="doctor-card__name">Лаша Гаганидзе</h3>
               <p class="doctor-card__role">Стоматолог-ортопед</p>
               <p class="doctor-card__exp">Стаж 13 лет</p>
@@ -463,6 +821,18 @@
               <a class="doctor-card__button button button--secondary"
                 href="./gaganidze-lasha-guramievich.html">
                 Подробнее о враче<span class="visually-hidden">: Гаганидзе Лаша</span>
+              </a>
+            </li>
+            <li class="doctor-card corners corners--flip">
+              <h3 class="doctor-card__name">Дарья Борисова</h3>
+              <p class="doctor-card__role">Стоматолог общей практики</p>
+              <p class="doctor-card__exp">Стаж 10 лет</p>
+              <img class="doctor-card__photo" src="assets/img/borisova.webp"
+                alt="Борисова Дарья" width="900" height="1200"
+                loading="lazy" decoding="async" />
+              <a class="doctor-card__button button button--secondary"
+                href="./borisova-darya-sergeevna.html">
+                Подробнее о враче<span class="visually-hidden">: Борисова Дарья</span>
               </a>
             </li>
           </ul>
@@ -490,7 +860,7 @@
               <h2 class="booking__title" id="booking-title">Запишитесь <span class="accent">на приём</span></h2>
               <p class="booking__text">Оставьте контакты для записи к Анастасии Андреевне Сауниной. Администратор свяжется с вами и согласует время приёма.</p>
             </div>
-            <div data-booking-instance="inline" data-booking-doctor="saunina"></div>
+            <div data-booking-instance="inline" data-booking-doctor="saunina" data-booking-service="braces"></div>
             <noscript
               ><p>
                 Для интерактивной формы нужен JavaScript. Записаться можно по
@@ -510,7 +880,6 @@
             <p class="contacts-strip__label">Адрес</p>
             <address><a class="contacts-strip__link" href="https://yandex.ru/maps/?rtext=~%D0%A1%D0%B0%D0%BD%D0%BA%D1%82-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%2C%20%D1%83%D0%BB.%20%D0%A1%D0%B0%D0%B2%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B0%2C%20104%20%D0%BA.1&amp;rtt=auto">Санкт-Петербург, ул. Савушкина, 104 к.1</a></address>
             <p>5 минут от м. Старая Деревня</p>
-            <a class="about-link" href="./kontakty.html">Как добраться</a>
           </div>
           <div class="contacts-strip__item">
             <p class="contacts-strip__label">Часы работы</p>

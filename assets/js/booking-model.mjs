@@ -1,5 +1,5 @@
 export const consentVersion = 'draft-2026-12-15';
-export const emptyDraft = () => ({ name: '', phone: '', service: '', doctor: '', date: '', time: 'morning', consent: false, context: 'service', lastChoice: 'service' });
+export const emptyDraft = () => ({ name: '', phone: '', service: '', doctor: '', date: '', time: 'morning', consent: false, promotion: '', context: 'service', lastChoice: 'service' });
 export const compatible = (catalog, service, doctor) => !service || !doctor || Boolean(catalog.doctors.find(item => item.id === doctor)?.services.includes(service));
 export function applyChoice(draft, field, value, catalog) {
   const next = { ...draft, [field]: value, lastChoice: field };
@@ -21,6 +21,7 @@ export function normalizeDraft(raw, catalog) {
   for (const [key, limit] of [['name', 100], ['phone', 40], ['date', 10]]) {
     if (typeof raw[key] === 'string') next[key] = raw[key].slice(0, limit);
   }
+  if (typeof raw.promotion === 'string') next.promotion = raw.promotion.trim().slice(0, 200);
   next.service = catalog.services.some(item => item.id === raw.service) ? raw.service : '';
   next.doctor = catalog.doctors.some(item => item.id === raw.doctor) ? raw.doctor : '';
   next.time = ['morning', 'day', 'evening'].includes(raw.time) ? raw.time : 'morning';

@@ -16,8 +16,7 @@ try {
   try { restored = JSON.parse(stored || 'null'); }
   catch { sessionStorage.removeItem(storageKey); }
 } catch { storageAvailable = false; }
-let { draft, message: initialMessage } = normalizeDraft(restored, catalog);
-let pending = false;
+const { message: initialMessage } = normalizeDraft(restored, catalog);
 const instances = [];
 const dialog = document.querySelector('[data-booking-modal]');
 let opener;
@@ -33,14 +32,11 @@ document.addEventListener('focusin', event => {
 });
 
 function saveDraft() {
-  try { sessionStorage.setItem(storageKey, JSON.stringify({ ...draft, consentVersion })); }
+  try { sessionStorage.setItem(storageKey, JSON.stringify({ instances: Object.fromEntries(instances.map(item => [item.host.dataset.bookingInstance, { ...item.draft, consentVersion }])) })); }
   catch { storageAvailable = false; }
 }
-function clearStorage() {
-  try { sessionStorage.removeItem(storageKey); } catch { storageAvailable = false; }
-}
 const messageStates = new WeakMap();
-function setMessage(box, text = '', visible = Boolean(text)) {
+function setMessage(box, text = '', visible = Boolean(text), content) {
   if (!box) return;
   const previous = messageStates.get(box);
   if (previous?.text === text && previous.visible === visible) return;
@@ -61,7 +57,8 @@ function setMessage(box, text = '', visible = Boolean(text)) {
   const finish = () => {
     if (messageStates.get(box) !== state) return;
     box.hidden = !visible;
-    box.textContent = text;
+    if (content) box.replaceChildren(content.cloneNode(true));
+    else box.textContent = text;
     box.removeAttribute('data-message-animating');
     state.animation = null;
   };
@@ -72,7 +69,8 @@ function setMessage(box, text = '', visible = Boolean(text)) {
     return;
   }
   if (visible) {
-    box.textContent = text;
+    if (content) box.replaceChildren(content.cloneNode(true));
+    else box.textContent = text;
     box.hidden = false;
   } else if (start.height === '0rem') {
     finish();
@@ -206,6 +204,8 @@ function enhanceSelect(select) {
     syncAria();
   }
   decorate();
+  // Nice Select пересоздаёт меню при каждом change, даже если значение не менялось.
+  select.addEventListener('change', decorate);
   return {
     update() { instance.update(); decorate(); },
     focus() { select.nextElementSibling?.focus(); },
@@ -219,6 +219,7 @@ function enhanceSelect(select) {
 }
 
 function buildOptions(item, key, values) {
+  const draft = item.draft;
   const select = control(item.form, key);
   const signature = JSON.stringify([values.map(value => value.id), draft[key]]);
   if (item.signatures[key] === signature) return;
@@ -234,8 +235,52 @@ function buildOptions(item, key, values) {
   if (hadFocus) item.selects[key].focus();
 }
 
-function render() {
-  for (const item of instances) {
+// Акция — необязательная пометка, независимая от выбора услуги и врача.
+function renderPromotion(item) {
+  const draft = item.draft;
+  const form = item.form;
+  let badge = form.querySelector('[data-booking-promotion]');
+  if (draft.promotion && !badge) {
+    badge = document.createElement('div');
+    badge.className = 'booking-form__promotion';
+    badge.setAttribute('data-booking-promotion', '');
+    badge.setAttribute('role', 'group');
+    badge.setAttribute('aria-label', 'Выбранная акция');
+    const text = document.createElement('span');
+    text.className = 'booking-form__promotion-text';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'booking-form__promotion-remove';
+    remove.setAttribute('data-booking-promotion-remove', '');
+    remove.addEventListener('click', () => {
+      if (item.pending) return;
+      item.draft.promotion = '';
+      syncEditableDraft(item);
+      saveDraft();
+      render(item);
+      item.selects[item.context === 'doctor' ? 'doctor' : 'service']?.focus();
+    });
+    badge.append(text, remove);
+    const fields = form.querySelector('[data-booking-fields]');
+    const legend = fields.querySelector(':scope > legend');
+    if (legend) legend.after(badge); else fields.prepend(badge);
+  }
+  if (badge) {
+    badge.hidden = !draft.promotion;
+    badge.querySelector('.booking-form__promotion-text').textContent = draft.promotion;
+    badge.querySelector('[data-booking-promotion-remove]').setAttribute('aria-label', `Убрать акцию «${draft.promotion}»`);
+  }
+  for (const [name, value] of [['promotion-name', draft.promotion], ['your-message', draft.promotion ? `Акция: ${draft.promotion}` : '']]) {
+    let input = form.elements.namedItem(name);
+    if (!input && !draft.promotion) continue;
+    if (!input) { input = document.createElement('input'); input.type = 'hidden'; input.name = name; form.append(input); }
+    input.value = value;
+  }
+}
+
+function render(target) {
+  for (const item of target ? [target] : instances) {
+    const draft = item.draft;
     item.context = item.host.dataset.bookingInstance === 'inline' ? 'both' : draft.context;
     // The section has both related choices; the modal keeps its entry context.
     const options = availableOptions(item.context === 'both' ? draft : { ...draft, [item.context === 'doctor' ? 'service' : 'doctor']: '' }, catalog);
@@ -258,18 +303,34 @@ function render() {
     });
     buildOptions(item, 'service', options.services);
     buildOptions(item, 'doctor', options.doctors);
-    item.selects.service.disabled(pending || (item.context !== 'both' && item.context !== 'service'));
-    item.selects.doctor.disabled(pending || (item.context !== 'both' && item.context !== 'doctor'));
+    renderPromotion(item);
+    item.selects.service.disabled(item.pending || (item.context !== 'both' && item.context !== 'service'));
+    item.selects.doctor.disabled(item.pending || (item.context !== 'both' && item.context !== 'doctor'));
     item.calendar.update();
     item.host.querySelectorAll('[data-booking-notice]').forEach(box => {
       setMessage(box, notice, Boolean(notice) && box.dataset.noticeFor === (item.context === 'both' ? draft.lastChoice : item.context));
     });
   }
 }
+// Общий черновик редактируется синхронно; отправляемый снимок и результат независимы.
+function syncEditableDraft(item) {
+  for (const other of instances) {
+    if (other !== item && !other.pending && !other.form.hidden) {
+      other.draft = { ...item.draft };
+      for (const key of other.touched) showError(other, key, validateDraft(other.draft)[key] || '');
+      render(other);
+    }
+  }
+}
 function showError(item, key, text) {
   const input = control(item.form, key);
   const error = item.form.querySelector(`[data-error="${key}"]`);
   if (!input || !error) return;
+  if (item.inline && text) {
+    if (key === 'name' && item.draft.name.trim().length < 2) text = 'Укажите имя';
+    if (key === 'phone') text = 'Введите номер полностью';
+    if (key === 'consent') text = 'Отметьте согласие на обработку данных';
+  }
   setMessage(error, text);
   if (key === 'date') item.calendar?.invalid(Boolean(text));
   if (text) input.setAttribute('aria-invalid', 'true');
@@ -283,45 +344,107 @@ function clearErrors(item) {
   }
   item.touched.clear();
   item.edited.clear();
+  item.retry = false;
   setMessage(item.host.querySelector('[data-booking-alert]'));
 }
-function setBusy(value) {
-  pending = value;
-  for (const item of instances) {
-    item.form.setAttribute('aria-busy', String(value));
-    // Only the demo owns disabling. CF7 must collect values before disabling.
-    if (item.form.hasAttribute('data-booking-demo')) {
-      item.form.querySelector('[data-booking-fields]').disabled = value;
-      item.form.querySelector('[type="submit"]').disabled = value;
-    }
-    item.form.querySelector('[data-booking-fields]').inert = value;
-    item.selects.service?.disabled(value || (item.context !== 'both' && item.context !== 'service'));
-    item.selects.doctor?.disabled(value || (item.context !== 'both' && item.context !== 'doctor'));
-    if (value) item.calendar.close();
-    item.form.querySelector('.booking-form__spinner').hidden = !value;
-    item.form.querySelector('[data-submit-label]').textContent = value ? 'Отправляем…' : 'Записаться на приём';
-  }
+function setBusy(item, value) {
+  item.pending = value;
+  item.form.setAttribute('aria-busy', String(value));
+  const fields = item.form.querySelector('[data-booking-fields]');
+  if (item.form.hasAttribute('data-booking-demo')) fields.disabled = value;
+  item.form.querySelector('[type="submit"]').disabled = value;
+  fields.inert = value;
+  item.selects.service?.disabled(value || (item.context !== 'both' && item.context !== 'service'));
+  item.selects.doctor?.disabled(value || (item.context !== 'both' && item.context !== 'doctor'));
+  if (value) item.calendar.close();
+  item.form.querySelector('.booking-form__spinner').hidden = !value;
+  item.form.querySelector('[data-submit-label]').textContent = value ? 'Отправляем…' : item.retry && item.inline ? 'Отправить ещё раз' : 'Записаться на приём';
 }
-function success(item, demo) {
-  const submittedName = draft.name.trim().split(/\s+/)[0];
-  const submittedPhone = draft.phone.replace(/ /g, '\u00a0');
-  draft = emptyDraft();
-  clearStorage();
+function showSubmissionError(item, message) {
+  item.retry = true;
+  setBusy(item, false);
+  const alert = item.host.querySelector('[data-booking-alert]');
+  if (item.inline) {
+    const title = document.createElement('strong');
+    title.className = 'booking-form__alert-title';
+    title.textContent = 'Не получилось отправить заявку';
+    const text = document.createElement('span');
+    text.textContent = 'Ваши данные сохранены в форме. Попробуйте ещё раз или позвоните нам: ';
+    const phone = document.createElement('a');
+    phone.className = 'booking-form__link';
+    phone.href = 'tel:+79312452155';
+    phone.textContent = '+7 (931) 245-21-55';
+    text.append(phone, '.');
+    const content = document.createDocumentFragment();
+    content.append(title, text);
+    setMessage(alert, message, true, content);
+  } else setMessage(alert, message);
+}
+function scrollToSuccess(panel) {
+  if (!window.matchMedia('(max-width: 1023px)').matches) return;
+  const header = document.querySelector('.header');
+  const top = header?.getBoundingClientRect().bottom || 0;
+  if (panel.getBoundingClientRect().top >= top && panel.getBoundingClientRect().top < window.innerHeight) return;
+  const gap = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  window.scrollTo({ top: window.scrollY + panel.getBoundingClientRect().top - top - gap, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+}
+function success(item) {
+  const submitted = item.submitted || { ...item.draft };
+  const submittedName = submitted.name.trim().split(/\s+/)[0];
+  const submittedPhone = submitted.phone.replace(/ /g, '\u00a0');
+  item.draft = emptyDraft();
+  item.submitted = null;
+  saveDraft();
   setNotice('');
-  instances.forEach(other => {
-    other.form.hidden = false;
-    other.host.querySelector('[data-booking-success]').hidden = true;
-    setModalSuccess(other, false);
-    clearErrors(other);
-  });
-  render();
+  clearErrors(item);
+  setBusy(item, false);
+  render(item);
   const panel = item.host.querySelector('[data-booking-success]');
-  panel.querySelector('.booking-form__success-title').textContent = 'Заявка отправлена';
-  panel.querySelector('[data-success-text]').textContent = `${submittedName ? submittedName + ', администратор' : 'Администратор'} свяжется с вами${submittedPhone ? ' по номеру ' + submittedPhone : ''}, чтобы согласовать приём.`;
+  const title = panel.querySelector(item.inline ? '.booking-form__section-title' : '.booking-form__success-title');
+  if (item.inline) {
+    title.textContent = 'Спасибо! Ваша заявка отправлена.';
+    const text = panel.querySelector('[data-success-text]');
+    const person = document.createElement('span');
+    person.className = 'booking-form__person';
+    person.textContent = `${submittedName},`;
+    const phone = document.createElement('span');
+    phone.className = 'booking-form__callback-phone';
+    phone.textContent = submittedPhone;
+    text.replaceChildren(person, ' администратор позвонит по номеру ', phone, ', чтобы согласовать время приёма.');
+    const summary = panel.querySelector('.booking-form__summary');
+    const rows = [
+      ['Услуга', catalog.services.find(value => value.id === submitted.service)?.label || 'Поможем подобрать'],
+      ['Врач', catalog.doctors.find(value => value.id === submitted.doctor)?.label || 'Поможем подобрать'],
+      ...(submitted.date ? [['Желаемая дата', new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(`${submitted.date}T12:00:00`))]] : []),
+      ['Удобное время', { morning: 'Утром', day: 'Днём', evening: 'Вечером' }[submitted.time]],
+    ];
+    summary.replaceChildren(...rows.map(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'booking-form__summary-row';
+      row.toggleAttribute('data-summary-wide', label === 'Удобное время' && !submitted.date);
+      const term = document.createElement('dt');
+      term.className = 'booking-form__summary-label';
+      term.textContent = label;
+      const description = document.createElement('dd');
+      description.className = 'booking-form__summary-value';
+      description.textContent = value;
+      row.append(term, description);
+      return row;
+    }));
+    item.content.setAttribute('data-booking-complete', '');
+    item.content.closest('section')?.setAttribute('aria-labelledby', title.id);
+    item.intro.hidden = true;
+  } else {
+    title.textContent = 'Заявка отправлена';
+    panel.querySelector('[data-success-text]').textContent = `${submittedName ? submittedName + ', администратор' : 'Администратор'} свяжется с вами${submittedPhone ? ' по номеру ' + submittedPhone : ''}, чтобы согласовать приём.`;
+  }
   item.form.hidden = true;
   panel.hidden = false;
   setModalSuccess(item, true);
-  if (!dialog?.contains(item.host) || dialog.open) panel.focus();
+  if (!dialog?.contains(item.host) || dialog.open) {
+    (item.inline ? title : panel).focus({ preventScroll: true });
+    if (item.inline) scrollToSuccess(panel);
+  }
 }
 
 for (const host of hosts) {
@@ -336,8 +459,52 @@ for (const host of hosts) {
   }
   const form = host.querySelector('form');
   if (!form) continue;
-  const item = { host, form, touched: new Set(), edited: new Set(), selects: {}, signatures: {} };
-  item.context = host.dataset.bookingInstance === 'inline' ? 'both' : draft.context;
+  const item = { host, form, touched: new Set(), edited: new Set(), selects: {}, signatures: {}, pending: false, retry: false };
+  item.draft = normalizeDraft(restored?.instances?.[host.dataset.bookingInstance] || restored, catalog).draft;
+  item.inline = host.dataset.bookingInstance === 'inline';
+  if (item.inline) {
+    item.content = host.closest('.booking__content');
+    item.intro = item.content.querySelector('.booking__intro');
+    const panel = host.querySelector('[data-booking-success]');
+    panel.classList.add('booking-form__success--section');
+    panel.querySelector('.booking-form__success-icon').remove();
+    panel.setAttribute('aria-live', 'polite');
+    panel.setAttribute('aria-atomic', 'true');
+    const title = panel.querySelector('.booking-form__success-title');
+    const heading = document.createElement('h2');
+    heading.className = 'booking-form__success-title booking-form__section-title';
+    heading.id = title.id;
+    heading.tabIndex = -1;
+    title.replaceWith(heading);
+    const text = panel.querySelector('[data-success-text]');
+    text.classList.add('booking-form__section-text');
+    const summary = document.createElement('dl');
+    summary.className = 'booking-form__summary';
+    const confirmation = document.createElement('div');
+    confirmation.className = 'booking-form__confirmation corners corners--sm';
+    confirmation.append(heading);
+    const message = document.createElement('div');
+    message.className = 'booking-form__message';
+    const note = document.createElement('p');
+    note.className = 'booking-form__success-note';
+    note.textContent = 'Указанные в заявке дата и время предварительные — администратор подтвердит их во время звонка.';
+    message.append(text, note);
+    const receipt = document.createElement('div');
+    receipt.className = 'booking-form__receipt';
+    const receiptTitle = document.createElement('h3');
+    receiptTitle.textContent = 'Детали заявки';
+    receipt.append(receiptTitle, summary);
+    const actions = panel.querySelector('.booking-form__success-actions');
+    actions.classList.add('booking-form__section-actions');
+    panel.replaceChildren(confirmation, message, receipt, actions);
+    host.querySelector('[data-booking-reset]').className = 'button button--primary booking-form__reset booking-form__reset--section';
+    const oldAlert = form.querySelector('[data-booking-alert]');
+    const alert = document.createElement('div');
+    for (const attribute of oldAlert.attributes) alert.setAttribute(attribute.name, attribute.value);
+    alert.classList.add('booking-form__alert--section');
+    oldAlert.replaceWith(alert);
+  }
+  item.context = host.dataset.bookingInstance === 'inline' ? 'both' : item.draft.context;
   item.calendar = createBookingCalendar(host.querySelector('[data-booking-calendar]'));
   if (dialog?.contains(host)) {
     const title = host.querySelector('.booking-form__success-title');
@@ -358,13 +525,14 @@ for (const host of hosts) {
     input.nextElementSibling?.classList.add('booking-form__choice-label');
   });
   if (form.closest('.wpcf7')) {
-    new MutationObserver(() => setBusy(form.getAttribute('data-status') === 'submitting'))
+    new MutationObserver(() => setBusy(item, form.getAttribute('data-status') === 'submitting'))
       .observe(form, { attributes: true, attributeFilter: ['data-status'] });
   }
   const keyOf = target => Object.keys(names).find(key => names[key] === target.name);
   const update = event => {
     const key = keyOf(event.target);
-    if (!key || pending) return;
+    if (!key || item.pending) return;
+    let draft = item.draft;
     item.edited.add(key);
     if (key === 'service' || key === 'doctor') {
       const result = applyChoice(draft, key, event.target.value, catalog);
@@ -390,10 +558,10 @@ for (const host of hosts) {
       }
       draft[key] = key === 'consent' ? event.target.checked : event.target.value;
     }
-    for (const other of instances) {
-      if (other.touched.has(key) || key === 'consent') showError(other, key, validateDraft(draft)[key] || '');
-    }
-    saveDraft(); render();
+    item.draft = draft;
+    syncEditableDraft(item);
+    if (item.touched.has(key) || key === 'consent') showError(item, key, validateDraft(draft)[key] || '');
+    saveDraft(); render(item);
   };
   form.addEventListener('input', event => { if (['name', 'phone'].includes(keyOf(event.target))) update(event); });
   form.addEventListener('change', event => { if (['service', 'doctor', 'consent', 'time', 'date'].includes(keyOf(event.target))) update(event); });
@@ -404,7 +572,8 @@ for (const host of hosts) {
   form.addEventListener('focusout', event => {
     const key = keyOf(event.target);
     if (!['name', 'phone', 'date'].includes(key)) return;
-    if (key === 'phone' && event.target.value.replace(/\D/g, '').length <= 1) { draft.phone = ''; saveDraft(); render(); }
+    const draft = item.draft;
+    if (key === 'phone' && event.target.value.replace(/\D/g, '').length <= 1) { draft.phone = ''; saveDraft(); render(item); }
     event.target.closest('.booking-form__field')?.querySelector('.booking-form__label')?.toggleAttribute('data-raised', Boolean(draft[key]));
     if (draft[key] || item.touched.has(key) || item.edited.has(key)) {
       item.touched.add(key);
@@ -412,37 +581,49 @@ for (const host of hosts) {
     }
   });
   host.querySelector('[data-booking-reset]').addEventListener('click', () => {
+    item.draft = emptyDraft();
+    clearErrors(item);
+    setBusy(item, false);
+    saveDraft(); render(item);
+    if (item.inline) {
+      item.intro.hidden = false;
+      item.content.removeAttribute('data-booking-complete');
+      item.content.closest('section')?.setAttribute('aria-labelledby', item.intro.querySelector('h2').id);
+    }
     form.hidden = false; host.querySelector('[data-booking-success]').hidden = true;
     setModalSuccess(item, false);
     control(form, 'name').focus();
   });
   form.addEventListener('submit', event => {
     if (!form.closest('.wpcf7')) return;
-    if (pending) { event.preventDefault(); event.stopImmediatePropagation(); return; }
-    setBusy(true);
+    if (item.pending) { event.preventDefault(); event.stopImmediatePropagation(); return; }
+    item.submitted = { ...item.draft };
+    setMessage(form.querySelector('[data-booking-alert]'));
+    setBusy(item, true);
   }, true);
   form.addEventListener('submit', async event => {
     // The production transport belongs exclusively to CF7.
     if (form.closest('.wpcf7')) return;
     event.preventDefault();
-    if (pending) return;
-    const errors = validateDraft(draft);
+    if (item.pending) return;
+    const errors = validateDraft(item.draft);
     const alert = form.querySelector('[data-booking-alert]');
     setMessage(alert);
     ['name', 'phone', 'date', 'consent'].forEach(key => { item.touched.add(key); showError(item, key, errors[key] || ''); });
     const first = Object.keys(errors)[0];
     if (first) { if (first === 'date') item.calendar.focus(); else control(form, first).focus(); return; }
-    setBusy(true);
+    item.submitted = { ...item.draft };
+    setBusy(item, true);
     // Explicit deterministic demo controls; no form values trigger errors.
     const outcome = document.documentElement.dataset.bookingDemoResult || 'success';
     await new Promise(resolve => setTimeout(resolve, 1400));
-    setBusy(false);
-    if (!navigator.onLine || outcome === 'network-error' || outcome === 'server-error') {
+    setBusy(item, false);
+    if (!navigator.onLine || outcome === 'network-error' || outcome === 'server-error' || outcome === 'timeout') {
       const message = !navigator.onLine || outcome === 'network-error'
         ? 'Нет связи с сервером. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.'
         : 'Не удалось обработать заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.';
-      setMessage(alert, message);
-    } else success(item, true);
+      showSubmissionError(item, message);
+    } else success(item);
   });
 }
 
@@ -452,11 +633,13 @@ if (restored) saveDraft();
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
   try {
-    const result = normalizeDraft(JSON.parse(sessionStorage.getItem(storageKey) || 'null'), catalog);
-    draft = result.draft; setNotice(result.message); render();
+    const stored = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+    const result = normalizeDraft(stored, catalog);
+    instances.forEach(item => { item.draft = normalizeDraft(stored?.instances?.[item.host.dataset.bookingInstance] || stored, catalog).draft; });
+    setNotice(result.message); render();
   } catch { storageAvailable = false; render(); }
 });
-window.addEventListener('pagehide', () => { if (!pending) saveDraft(); });
+window.addEventListener('pagehide', () => { saveDraft(); });
 
 if (dialog) {
   document.addEventListener('click', event => {
@@ -466,7 +649,9 @@ if (dialog) {
     const item = instances.find(instance => dialog.contains(instance.host));
     if (!item) return;
     opener = trigger;
-    if (!pending) {
+    if (!item.pending) {
+      let draft = item.draft;
+      if (trigger.hasAttribute('data-promotion')) draft.promotion = trigger.dataset.promotion.trim().slice(0, 200);
       const serviceKey = trigger.dataset.service;
       const doctorKey = trigger.dataset.doctor;
       const service = catalog.services.find(value => value.id === serviceKey || value.label === serviceKey || (serviceKey === 'Консультация' && value.id === 'consultation'));
@@ -486,7 +671,9 @@ if (dialog) {
       item.form.hidden = false;
       item.host.querySelector('[data-booking-success]').hidden = true;
       setModalSuccess(item, false);
-      saveDraft(); render();
+      item.draft = draft;
+      syncEditableDraft(item);
+      saveDraft(); render(item);
     }
     const burger = document.querySelector('[data-burger][aria-expanded="true"]');
     burger?.click();
@@ -507,16 +694,15 @@ if (dialog) {
   dialog.addEventListener('close', () => { if (opener?.isConnected) opener.focus({ preventScroll: true }); });
 }
 
-// CF7 owns submission, server validation and anti-spam. Clear the common draft
-// only on mailsent, never on submit, spam, invalid or mailfailed.
+// CF7 подтверждает доставку: очищаем только черновик отправленного экземпляра.
 for (const type of ['wpcf7mailsent', 'wpcf7mailfailed', 'wpcf7spam', 'wpcf7invalid']) {
   document.addEventListener(type, event => {
     const item = instances.find(instance => event.target.contains(instance.form));
     if (!item) return;
-    if (type === 'wpcf7mailsent') success(item, false);
+    setBusy(item, false);
+    if (type === 'wpcf7mailsent') success(item);
     else if (type !== 'wpcf7invalid') {
-      const alert = item.host.querySelector('[data-booking-alert]');
-      setMessage(alert, 'Не удалось отправить заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.');
+      showSubmissionError(item, 'Не удалось отправить заявку. Данные сохранены — попробуйте ещё раз или позвоните +7 (931) 245-21-55.');
     }
   });
 }
@@ -530,7 +716,21 @@ function initBookingImageHeight() {
   let previousWidth = 0;
   const measure = (force = false) => {
     if (getComputedStyle(figure).display === 'none') { previousWidth = 0; return; }
+    if (!force && content.getBoundingClientRect().width === previousWidth) return;
+    const complete = content.hasAttribute('data-booking-complete');
+    if (complete) {
+      content.removeAttribute('data-booking-complete');
+      content.querySelector('.booking__intro').hidden = false;
+      content.querySelector('form').hidden = false;
+      content.querySelector('[data-booking-success]').hidden = true;
+    }
     const bounds = content.getBoundingClientRect();
+    if (complete) {
+      content.setAttribute('data-booking-complete', '');
+      content.querySelector('.booking__intro').hidden = true;
+      content.querySelector('form').hidden = true;
+      content.querySelector('[data-booking-success]').hidden = false;
+    }
     if (!bounds.width || (!force && bounds.width === previousWidth)) return;
     const rootStyle = getComputedStyle(document.documentElement);
     const fontSize = parseFloat(rootStyle.fontSize);
@@ -539,6 +739,7 @@ function initBookingImageHeight() {
     const height = Math.ceil(bounds.height / unit) * unit;
     previousWidth = bounds.width;
     figure.style.setProperty('--booking-image-height', `${height / fontSize}rem`);
+    content.style.setProperty('--booking-content-height', `${height / fontSize}rem`);
     figure.setAttribute('data-height-fixed', '');
   };
   measure();
